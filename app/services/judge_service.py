@@ -37,8 +37,30 @@ class JudgeService:
         2. Time/memory limits
         3. Output comparison
         """
-        # TODO: Implement evaluation logic
-        pass
+        # Check for compile errors first (exit code != 0 and stderr contains compile error)
+        if result.verdict == Verdict.COMPILE_ERROR:
+            return Verdict.COMPILE_ERROR
+        
+        # Check for time limit exceeded
+        if result.timed_out or result.verdict == Verdict.TIME_LIMIT_EXCEEDED:
+            return Verdict.TIME_LIMIT_EXCEEDED
+        
+        # Check for memory limit exceeded
+        if result.oom_killed or result.verdict == Verdict.MEMORY_LIMIT_EXCEEDED:
+            return Verdict.MEMORY_LIMIT_EXCEEDED
+        
+        # Check for runtime errors (exit code != 0)
+        if result.exit_code != 0:
+            return Verdict.RUNTIME_ERROR
+        
+        # Compare normalized output
+        actual = JudgeService.normalize_output(result.stdout)
+        expected = JudgeService.normalize_output(expected_output)
+        
+        if actual == expected:
+            return Verdict.ACCEPTED
+        else:
+            return Verdict.WRONG_ANSWER
 
     @staticmethod
     def aggregate_verdicts(verdicts: List[Verdict]) -> Verdict:
