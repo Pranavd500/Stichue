@@ -1,0 +1,4 @@
+{"url": "redis://localhost:6379", "event": "redis_connected", "logger": "app.queue.redis_client", "level": "info", "timestamp": "2026-12-07T09:21:15.602251Z"}
+{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-07T09:21:15.705490Z"}
+{"event": "docker_runner_initialized", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T09:21:15.705703Z"}
+{"worker_id": "worker-1796635275705", "event": "worker_started", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T09:21:15.705897Z"}

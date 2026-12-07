@@ -1,0 +1,11 @@
+{"url": "redis://localhost:6379", "event": "redis_connected", "logger": "app.queue.redis_client", "level": "info", "timestamp": "2026-12-07T09:21:15.602251Z"}
+{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-07T09:21:15.707757Z"}
+{"event": "docker_runner_initialized", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T09:21:15.707946Z"}
+{"worker_id": "worker-1796635275708", "event": "worker_started", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T09:21:15.708126Z"}
+{"submission_id": 7, "worker_id": "worker-1796635275708", "event": "job_received", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T09:24:40.449798Z"}
+{"submission_id": 7, "status": "RUNNING", "verdict": null, "event": "submission_status_updated", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-07T09:24:40.581183Z"}
+{"language": "python", "exit_code": 125, "time_ms": 13, "event": "code_executed", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-07T09:24:40.600426Z"}
+{"submission_id": 7, "test_case_id": 8, "verdict": "RUNTIME_ERROR", "time_ms": 13, "memory_kb": 0, "event": "submission_result_saved", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-07T09:24:40.607136Z"}
+{"submission_id": 7, "test_case_id": 8, "verdict": "RUNTIME_ERROR", "time_ms": 13, "event": "test_case_executed", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T09:24:40.608198Z"}
+{"submission_id": 7, "verdict": "RUNTIME_ERROR", "total_time_ms": 13, "max_memory_kb": 0, "event": "submission_completed", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-07T09:24:40.611778Z"}
+{"submission_id": 7, "verdict": "RUNTIME_ERROR", "total_time_ms": 13, "max_memory_kb": 0, "event": "submission_executed", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T09:24:40.611847Z"}

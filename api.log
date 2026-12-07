@@ -1,0 +1,26 @@
+INFO:     Started server process [92763]
+INFO:     Waiting for application startup.
+2026-12-07 14:54:37 [info     ] app_startup                    version=0.1.0
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+{"url": "redis://localhost:6379", "event": "redis_connected", "logger": "app.queue.redis_client", "level": "info", "timestamp": "2026-12-07T09:24:40.144683Z"}
+{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-07T09:24:40.367275Z"}
+{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-07T09:24:40.367601Z"}
+INFO:     127.0.0.1:63955 - "GET /health HTTP/1.1" 200 OK
+{"slug": "add-numbers-1796635480", "event": "create_problem_request", "logger": "app.api.problems", "level": "info", "timestamp": "2026-12-07T09:24:40.381941Z"}
+{"problem_id": 10, "slug": "add-numbers-1796635480", "event": "problem_created", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-07T09:24:40.396697Z"}
+INFO:     127.0.0.1:63958 - "POST /problems HTTP/1.1" 201 Created
+{"problem_id": 10, "count": 2, "event": "add_test_cases_request", "logger": "app.api.problems", "level": "info", "timestamp": "2026-12-07T09:24:40.407209Z"}
+{"test_case_id": 8, "problem_id": 10, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-07T09:24:40.418631Z"}
+{"test_case_id": 9, "problem_id": 10, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-07T09:24:40.422086Z"}
+{"problem_id": 10, "count": 2, "event": "test_cases_added", "logger": "app.api.problems", "level": "info", "timestamp": "2026-12-07T09:24:40.422176Z"}
+INFO:     127.0.0.1:63959 - "POST /problems/10/test-cases HTTP/1.1" 201 Created
+{"submission_id": 7, "problem_id": 10, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-07T09:24:40.437753Z"}
+{"submission_id": 7, "problem_id": 10, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-07T09:24:40.437866Z"}
+{"submission_id": 7, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-07T09:24:40.438615Z"}
+{"submission_id": 7, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-07T09:24:40.438674Z"}
+INFO:     127.0.0.1:63960 - "POST /submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:63962 - "GET /submissions/7 HTTP/1.1" 200 OK
+{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-07T09:25:12.636440Z"}
+{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-07T09:25:12.637019Z"}
+INFO:     127.0.0.1:64004 - "GET /health HTTP/1.1" 200 OK
