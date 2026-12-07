@@ -1,0 +1,10 @@
+$kind: http-request
+description: "Generated from cURL: curl -X POST http://localhost:8000/problems -H \"Content-Type: application/json\" -d '{\"slug\":\"add-two\",\"title\":\"Add Two\",\"description\":\"Add numbers\",\"difficulty\":\"easy\"}'"
+url: "{{baseUrl}}/problems"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"slug":"add-two","title":"Add Two","description":"Add numbers","difficulty":"easy"}'
+order: 1000

@@ -1,0 +1,19 @@
+FastAPI==0.104.1
+uvicorn[standard]==0.24.0
+SQLAlchemy==2.0.23
+psycopg2-binary==2.9.9
+redis==5.0.1
+pydantic==2.5.0
+pydantic-settings==2.1.0
+docker==7.0.0
+structlog==23.2.0
+prometheus-client==0.19.0
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2
+python-dotenv==1.0.0
+<<<<<<< HEAD
+python-multipart==0.0.6
+=======
+>>>>>>> 5a4218940b1fc83fe7d12be6de2f1ccfbe24281c
+
