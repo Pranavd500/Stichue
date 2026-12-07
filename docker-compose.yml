@@ -55,13 +55,20 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.worker
+<<<<<<< HEAD
     command: python -m app.queue
+=======
+    command: python -m app.queue.worker
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       DATABASE_URL: postgresql://stichue:dev_password@postgres/stichue
       REDIS_URL: redis://redis:6379
+<<<<<<< HEAD
       PYTHONUNBUFFERED: 1
+=======
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
     depends_on:
       postgres:
         condition: service_healthy
@@ -74,13 +81,20 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.worker
+<<<<<<< HEAD
     command: python -m app.queue
+=======
+    command: python -m app.queue.worker
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       DATABASE_URL: postgresql://stichue:dev_password@postgres/stichue
       REDIS_URL: redis://redis:6379
+<<<<<<< HEAD
       PYTHONUNBUFFERED: 1
+=======
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
     depends_on:
       postgres:
         condition: service_healthy

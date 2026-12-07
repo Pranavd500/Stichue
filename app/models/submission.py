@@ -59,7 +59,10 @@ class SubmissionResult(Base):
 
     # Relationships
     submission = relationship("Submission", back_populates="results")
+<<<<<<< HEAD
     test_case = relationship("TestCase")
+=======
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
 
     # Indices and constraints
     __table_args__ = (

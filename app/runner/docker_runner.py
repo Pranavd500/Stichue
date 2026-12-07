@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 """Docker-based code runner using CLI."""
 
 import subprocess
+=======
+"""Docker-based code runner."""
+
+import docker
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
 import tempfile
 import time
 import os
@@ -17,6 +23,7 @@ logger = get_logger(__name__)
 
 
 class DockerRunner(Runner):
+<<<<<<< HEAD
     """Execute code using Docker containers via CLI."""
 
     def __init__(self):
@@ -34,6 +41,21 @@ class DockerRunner(Runner):
         except Exception as e:
             logger.warning("docker_cli_unavailable", error=str(e))
             self.available = False
+=======
+    """Execute code using Docker containers."""
+
+    def __init__(self):
+        """Initialize Docker runner."""
+        try:
+            # Try to connect using the socket path
+            self.client = docker.from_env()
+            # Test connection
+            self.client.ping()
+            logger.info("docker_client_initialized")
+        except Exception as e:
+            logger.error("docker_initialization_failed", error=str(e))
+            raise DockerError(f"Failed to connect to Docker: {str(e)}")
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
 
     def execute(
         self,
@@ -44,11 +66,25 @@ class DockerRunner(Runner):
         memory_limit_mb: int = 128,
     ) -> ExecutionResult:
         """
+<<<<<<< HEAD
         Execute code in isolated Docker container using CLI.
         """
         if not self.available:
             raise DockerError("Docker CLI not available")
         
+=======
+        Execute code in isolated Docker container.
+        
+        Steps:
+        1. Validate language
+        2. Get language config
+        3. Create temp directory
+        4. Compile if needed
+        5. Run with security limits
+        6. Collect metrics
+        7. Cleanup
+        """
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
         # Validate language
         lang_config = get_language_config(language)
         if not lang_config:
@@ -74,6 +110,7 @@ class DockerRunner(Runner):
             with open(code_path, 'w') as f:
                 f.write(code)
             
+<<<<<<< HEAD
             # Prepare Docker command
             timeout_seconds = max(int(time_limit_ms / 1000) + 2, 5)
             
@@ -116,12 +153,114 @@ class DockerRunner(Runner):
                 "code_executed",
                 language=language,
                 exit_code=result.returncode,
+=======
+            # Compile if needed
+            if lang_config.compile_cmd:
+                compile_result = self._compile(
+                    lang_config,
+                    temp_dir,
+                    time_limit_ms,
+                    memory_limit_mb,
+                )
+                if compile_result.exit_code != 0:
+                    return ExecutionResult(
+                        stdout=compile_result.stdout,
+                        stderr=compile_result.stderr,
+                        exit_code=compile_result.exit_code,
+                        time_ms=compile_result.time_ms,
+                        memory_kb=compile_result.memory_kb,
+                        verdict=Verdict.COMPILE_ERROR,
+                    )
+            
+            # Run container
+            exec_result = self._run_container(
+                lang_config,
+                temp_dir,
+                stdin,
+                time_limit_ms,
+                memory_limit_mb,
+            )
+            
+            return exec_result
+            
+        except DockerError as e:
+            logger.error("docker_execution_error", error=str(e), language=language)
+            raise
+        finally:
+            # Cleanup
+            self._cleanup_temp_directory(temp_dir)
+
+    def health_check(self) -> bool:
+        """Check if Docker daemon is accessible."""
+        try:
+            self.client.ping()
+            return True
+        except Exception as e:
+            logger.error("docker_health_check_failed", error=str(e))
+            return False
+
+    def _compile(
+        self,
+        lang_config,
+        temp_dir: str,
+        time_limit_ms: int,
+        memory_limit_mb: int,
+    ) -> ExecutionResult:
+        """
+        Compile code if language requires it.
+        
+        Returns ExecutionResult with compile output.
+        """
+        logger.info("compilation_started", language=lang_config.id)
+        
+        try:
+            start_time = time.time()
+            
+            container = self.client.containers.run(
+                image=lang_config.image,
+                command=f"sh -c '{lang_config.compile_cmd}'",
+                detach=True,
+                volumes={temp_dir: {'bind': '/workspace', 'mode': 'rw'}},
+                working_dir='/workspace',
+                
+                # Security
+                network_mode='none',
+                cap_drop=['ALL'],
+                security_opt=['no-new-privileges'],
+                
+                # Resources
+                mem_limit=f'{memory_limit_mb}m',
+                memswap_limit=f'{memory_limit_mb}m',
+                cpu_quota=50000,
+                pids_limit=64,
+                
+                # Timeout
+                timeout=int(time_limit_ms / 1000) + 5,
+            )
+            
+            # Wait for container
+            exit_code = container.wait(timeout=int(time_limit_ms / 1000) + 5)
+            elapsed_ms = int((time.time() - start_time) * 1000)
+            
+            # Get logs
+            stdout = container.logs(stdout=True, stderr=False).decode()[:settings.max_output_size_bytes]
+            stderr = container.logs(stdout=False, stderr=True).decode()[:settings.max_output_size_bytes]
+            
+            # Cleanup container
+            container.remove(force=True)
+            
+            logger.info(
+                "compilation_completed",
+                language=lang_config.id,
+                exit_code=exit_code,
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
                 time_ms=elapsed_ms,
             )
             
             return ExecutionResult(
                 stdout=stdout,
                 stderr=stderr,
+<<<<<<< HEAD
                 exit_code=result.returncode,
                 time_ms=elapsed_ms,
                 memory_kb=0,  # Not easily tracked via CLI
@@ -157,3 +296,145 @@ class DockerRunner(Runner):
                 shutil.rmtree(temp_dir)
         except Exception as e:
             logger.warning("cleanup_failed", error=str(e))
+=======
+                exit_code=exit_code,
+                time_ms=elapsed_ms,
+                memory_kb=0,  # Not tracked for compile phase
+                verdict=Verdict.ACCEPTED if exit_code == 0 else Verdict.COMPILE_ERROR,
+            )
+            
+        except Exception as e:
+            logger.error("compilation_error", language=lang_config.id, error=str(e))
+            raise DockerError(f"Compilation failed: {str(e)}")
+
+    def _run_container(
+        self,
+        lang_config,
+        temp_dir: str,
+        stdin: str,
+        time_limit_ms: int,
+        memory_limit_mb: int,
+    ) -> ExecutionResult:
+        """
+        Run code in container with strict limits.
+        
+        Security measures:
+        - No network access (--network none)
+        - Drop all capabilities (--cap-drop ALL)
+        - No privilege escalation (--security-opt no-new-privileges)
+        - Read-only root filesystem + tmpfs /tmp
+        - Non-root user
+        - Memory + CPU + PID limits
+        """
+        logger.info("execution_started", language=lang_config.id)
+        
+        try:
+            start_time = time.time()
+            
+            # Create container
+            container = self.client.containers.run(
+                image=lang_config.image,
+                command=lang_config.run_cmd,
+                stdin_open=True,
+                detach=True,
+                
+                # Security hardening
+                network_mode='none',
+                cap_drop=['ALL'],
+                security_opt=['no-new-privileges'],
+                read_only=True,
+                tmpfs={'/tmp': 'size=10m,noexec'},
+                
+                # Resource limits
+                mem_limit=f'{memory_limit_mb}m',
+                memswap_limit=f'{memory_limit_mb}m',
+                cpu_quota=50000,
+                pids_limit=64,
+                
+                # Volumes
+                volumes={temp_dir: {'bind': '/workspace', 'mode': 'ro'}},
+                working_dir='/workspace',
+            )
+            
+            # Send stdin
+            sock = container.attach_socket(params={'stdin': 1, 'stream': 1})
+            sock.sendall(stdin.encode())
+            sock.close()
+            
+            # Wait with timeout
+            timeout_seconds = time_limit_ms / 1000
+            exit_code = None
+            timed_out = False
+            
+            try:
+                exit_code = container.wait(timeout=timeout_seconds)
+            except Exception:
+                # Timeout occurred
+                timed_out = True
+                container.kill()
+                exit_code = -1
+            
+            elapsed_ms = int((time.time() - start_time) * 1000)
+            
+            # Get logs (truncated)
+            stdout = container.logs(stdout=True, stderr=False).decode()[:settings.max_output_size_bytes]
+            stderr = container.logs(stdout=False, stderr=True).decode()[:settings.max_output_size_bytes]
+            
+            # Check OOM
+            inspect = container.attrs
+            oom_killed = inspect.get('State', {}).get('OOMKilled', False)
+            
+            # Cleanup
+            container.remove(force=True)
+            
+            # Determine verdict
+            verdict = self._determine_verdict(exit_code, timed_out, oom_killed)
+            
+            logger.info(
+                "execution_completed",
+                language=lang_config.id,
+                exit_code=exit_code,
+                time_ms=elapsed_ms,
+                verdict=verdict.value,
+                timed_out=timed_out,
+                oom_killed=oom_killed,
+            )
+            
+            return ExecutionResult(
+                stdout=stdout,
+                stderr=stderr,
+                exit_code=exit_code,
+                time_ms=elapsed_ms,
+                memory_kb=0,  # TODO: Extract from cgroups
+                verdict=verdict,
+                timed_out=timed_out,
+                oom_killed=oom_killed,
+            )
+            
+        except Exception as e:
+            logger.error("execution_error", language=lang_config.id, error=str(e))
+            raise DockerError(f"Execution failed: {str(e)}")
+
+    def _determine_verdict(self, exit_code: int, timed_out: bool, oom_killed: bool) -> Verdict:
+        """Determine verdict from execution metrics."""
+        if timed_out:
+            return Verdict.TIME_LIMIT_EXCEEDED
+        
+        if oom_killed:
+            return Verdict.MEMORY_LIMIT_EXCEEDED
+        
+        if exit_code != 0:
+            return Verdict.RUNTIME_ERROR
+        
+        return Verdict.ACCEPTED
+
+    def _cleanup_temp_directory(self, path: str) -> None:
+        """Clean up temporary directory safely."""
+        try:
+            import shutil
+            if os.path.exists(path):
+                shutil.rmtree(path)
+                logger.debug("temp_directory_cleaned", path=path)
+        except Exception as e:
+            logger.error("temp_cleanup_failed", path=path, error=str(e))
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a

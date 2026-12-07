@@ -1,18 +1,26 @@
 """Problem management endpoints."""
 
+<<<<<<< HEAD
 from fastapi import APIRouter, HTTPException, Depends, Query, status
+=======
+from fastapi import APIRouter, HTTPException, Depends, Query
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_db
 from app.services import ProblemService
 from app.schemas.problem import ProblemCreate, ProblemDetail, ProblemResponse, TestCaseCreate
 from app.core.logging import get_logger
+<<<<<<< HEAD
 from app.core.exceptions import ProblemNotFoundError
+=======
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
 
 router = APIRouter()
 logger = get_logger(__name__)
 
 
+<<<<<<< HEAD
 @router.post("/problems", response_model=ProblemDetail, status_code=status.HTTP_201_CREATED)
 def create_problem(problem: ProblemCreate, db: Session = Depends(get_db)):
     """Create a new problem (admin only)."""
@@ -37,6 +45,13 @@ def create_problem(problem: ProblemCreate, db: Session = Depends(get_db)):
     except Exception as e:
         logger.error("create_problem_error", error=str(e))
         raise HTTPException(status_code=500, detail="Failed to create problem")
+=======
+@router.post("/problems", response_model=ProblemDetail)
+def create_problem(problem: ProblemCreate, db: Session = Depends(get_db)):
+    """Create a new problem (admin only)."""
+    # TODO: Implement problem creation
+    pass
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
 
 
 @router.get("/problems", response_model=dict)
@@ -46,6 +61,7 @@ def list_problems(
     limit: int = Query(20, ge=1, le=100),
     db: Session = Depends(get_db),
 ):
+<<<<<<< HEAD
     """List problems with pagination and filtering."""
     logger.info("list_problems_request", difficulty=difficulty, page=page, limit=limit)
     
@@ -77,11 +93,17 @@ def list_problems(
     except Exception as e:
         logger.error("list_problems_error", error=str(e))
         raise HTTPException(status_code=500, detail="Failed to list problems")
+=======
+    """List problems with pagination."""
+    # TODO: Implement list
+    pass
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
 
 
 @router.get("/problems/{problem_id}", response_model=ProblemDetail)
 def get_problem(problem_id: int, db: Session = Depends(get_db)):
     """Get problem details with sample test cases."""
+<<<<<<< HEAD
     logger.info("get_problem_request", problem_id=problem_id)
     
     try:
@@ -122,12 +144,20 @@ def get_problem(problem_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("/problems/{problem_id}/test-cases", status_code=status.HTTP_201_CREATED)
+=======
+    # TODO: Implement get
+    pass
+
+
+@router.post("/problems/{problem_id}/test-cases")
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
 def add_test_cases(
     problem_id: int,
     test_cases: list[TestCaseCreate],
     db: Session = Depends(get_db),
 ):
     """Bulk add test cases to a problem."""
+<<<<<<< HEAD
     logger.info("add_test_cases_request", problem_id=problem_id, count=len(test_cases))
     
     try:
@@ -163,3 +193,7 @@ def add_test_cases(
     except Exception as e:
         logger.error("add_test_cases_error", problem_id=problem_id, error=str(e))
         raise HTTPException(status_code=500, detail="Failed to add test cases")
+=======
+    # TODO: Implement test case addition
+    pass
+>>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
