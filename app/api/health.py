@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy import text
 
 from app.api.dependencies import get_db, get_redis_client
 from app.core.logging import get_logger
@@ -32,7 +33,7 @@ def health_check(db: Session = Depends(get_db), redis = Depends(get_redis_client
     
     # Check database
     try:
-        db.execute("SELECT 1")
+        db.execute(text("SELECT 1"))
         dependencies["database"] = "ok"
         logger.debug("health_check_database_ok")
     except Exception as e:
@@ -50,7 +51,7 @@ def health_check(db: Session = Depends(get_db), redis = Depends(get_redis_client
         all_healthy = False
         logger.error("health_check_redis_failed", error=str(e))
     
-    # Check Docker
+    # Check Docker (warning only, not critical)
     try:
         runner = DockerRunner()
         if runner.health_check():
@@ -58,12 +59,11 @@ def health_check(db: Session = Depends(get_db), redis = Depends(get_redis_client
             logger.debug("health_check_docker_ok")
         else:
             dependencies["docker"] = "not responding"
-            all_healthy = False
-            logger.error("health_check_docker_not_responding")
+            logger.warning("health_check_docker_not_responding")
     except Exception as e:
-        dependencies["docker"] = str(e)
-        all_healthy = False
-        logger.error("health_check_docker_failed", error=str(e))
+        dependencies["docker"] = f"warning: {str(e)}"
+        logger.warning("health_check_docker_failed", error=str(e))
+        # Docker failure is not critical for health check
     
     if all_healthy:
         logger.info("health_check_passed")

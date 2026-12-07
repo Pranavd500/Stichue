@@ -16,11 +16,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-<<<<<<< HEAD
     networks:
       - stichue
-=======
->>>>>>> 5a4218940b1fc83fe7d12be6de2f1ccfbe24281c
 
   redis:
     image: redis:7-alpine
@@ -31,11 +28,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-<<<<<<< HEAD
     networks:
       - stichue
-=======
->>>>>>> 5a4218940b1fc83fe7d12be6de2f1ccfbe24281c
 
   api:
     build: .
@@ -72,7 +66,6 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-<<<<<<< HEAD
     networks:
       - stichue
 
@@ -91,10 +84,6 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-=======
-    deploy:
-      replicas: 2
->>>>>>> 5a4218940b1fc83fe7d12be6de2f1ccfbe24281c
     networks:
       - stichue
 

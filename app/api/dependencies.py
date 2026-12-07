@@ -1,13 +1,18 @@
 """FastAPI dependency injection."""
 
+from typing import Generator
 from sqlalchemy.orm import Session
-from app.db import get_db as _get_db
+from app.db import SessionLocal
 from app.queue.redis_client import get_redis
 
 
-def get_db() -> Session:
+def get_db() -> Generator[Session, None, None]:
     """Dependency for database session."""
-    return _get_db()
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
 
 def get_redis_client():

@@ -22,7 +22,8 @@ class DockerRunner(Runner):
     def __init__(self):
         """Initialize Docker runner."""
         try:
-            self.client = docker.DockerClient(base_url=f"unix://{settings.docker_socket_path}")
+            # Try to connect using the socket path
+            self.client = docker.from_env()
             # Test connection
             self.client.ping()
             logger.info("docker_client_initialized")
