@@ -2,7 +2,10 @@
 
 import tempfile
 import os
-from pathlib import Path
+import shutil
+from app.core.logging import get_logger
+
+logger = get_logger(__name__)
 
 
 def create_temp_directory() -> str:
@@ -11,13 +14,31 @@ def create_temp_directory() -> str:
 
 
 def cleanup_temp_directory(path: str) -> None:
-    """Clean up temporary directory."""
-    # TODO: Implement safe cleanup with retry logic
-    pass
+    """
+    Clean up temporary directory safely.
+    
+    Uses shutil.rmtree for recursive deletion.
+    """
+    try:
+        if os.path.exists(path):
+            shutil.rmtree(path)
+            logger.debug("temp_directory_cleaned", path=path)
+    except Exception as e:
+        logger.error("temp_cleanup_failed", path=path, error=str(e))
 
 
 def write_code_file(directory: str, filename: str, code: str) -> str:
-    """Write code to file in directory."""
+    """
+    Write code to file in directory.
+    
+    Args:
+        directory: Target directory
+        filename: Filename (e.g., main.py)
+        code: Source code content
+        
+    Returns:
+        Full path to written file
+    """
     file_path = os.path.join(directory, filename)
     with open(file_path, 'w') as f:
         f.write(code)
@@ -25,9 +46,24 @@ def write_code_file(directory: str, filename: str, code: str) -> str:
 
 
 def read_file_safe(path: str, max_size: int = 65536) -> str:
-    """Read file with size limit."""
+    """
+    Read file with size limit.
+    
+    Prevents reading huge files and handles errors gracefully.
+    
+    Args:
+        path: File path
+        max_size: Maximum bytes to read
+        
+    Returns:
+        File contents (truncated if exceeds max_size)
+    """
     if not os.path.exists(path):
         return ""
     
-    with open(path, 'r', errors='replace') as f:
-        return f.read(max_size)
+    try:
+        with open(path, 'r', errors='replace') as f:
+            return f.read(max_size)
+    except Exception as e:
+        logger.error("file_read_failed", path=path, error=str(e))
+        return ""
