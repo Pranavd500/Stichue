@@ -7,9 +7,6 @@ from contextlib import asynccontextmanager
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
 from app.api import health, languages, run, problems, submissions
-# Import models to register them with Base
-from app.models import Problem, TestCase, Submission, SubmissionResult
-from app.db import Base, engine
 
 logger = get_logger(__name__)
 
@@ -20,10 +17,6 @@ async def lifespan(app: FastAPI):
     # Startup
     logger.info("app_startup", version=settings.app_version)
     configure_logging(debug=settings.debug)
-    
-    # Create database tables
-    Base.metadata.create_all(bind=engine)
-    logger.info("database_tables_created")
     
     yield
     
