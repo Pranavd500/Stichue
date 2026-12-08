@@ -1,4 +1,11 @@
-{"url": "redis://localhost:6379", "event": "redis_connected", "logger": "app.queue.redis_client", "level": "info", "timestamp": "2026-12-07T09:21:15.602251Z"}
-{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-07T09:21:15.705490Z"}
-{"event": "docker_runner_initialized", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T09:21:15.705703Z"}
-{"worker_id": "worker-1796635275705", "event": "worker_started", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T09:21:15.705897Z"}
+{"url": "redis://localhost:6379", "event": "redis_connected", "logger": "app.queue.redis_client", "level": "info", "timestamp": "2026-12-07T17:42:53.064075Z"}
+{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-07T17:42:53.254813Z"}
+{"event": "docker_runner_initialized", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T17:42:53.255154Z"}
+{"worker_id": "worker-1796665373255", "event": "worker_started", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-07T17:42:53.255784Z"}
+{"submission_id": 10, "worker_id": "worker-1796665373255", "event": "job_received", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-08T08:43:41.635480Z"}
+{"submission_id": 10, "status": "RUNNING", "verdict": null, "event": "submission_status_updated", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:43:41.754195Z"}
+{"language": "python", "exit_code": 125, "time_ms": 13, "event": "code_executed", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:43:41.771593Z"}
+{"submission_id": 10, "test_case_id": 8, "verdict": "RUNTIME_ERROR", "time_ms": 13, "memory_kb": 0, "event": "submission_result_saved", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:43:41.782527Z"}
+{"submission_id": 10, "test_case_id": 8, "verdict": "RUNTIME_ERROR", "time_ms": 13, "event": "test_case_executed", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-08T08:43:41.783478Z"}
+{"submission_id": 10, "verdict": "RUNTIME_ERROR", "total_time_ms": 13, "max_memory_kb": 0, "event": "submission_completed", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:43:41.786756Z"}
+{"submission_id": 10, "verdict": "RUNTIME_ERROR", "total_time_ms": 13, "max_memory_kb": 0, "event": "submission_executed", "logger": "app.queue.worker", "level": "info", "timestamp": "2026-12-08T08:43:41.786817Z"}

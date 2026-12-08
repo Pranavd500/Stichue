@@ -30,7 +30,6 @@ class JobWorker:
     def __init__(self):
         """Initialize worker."""
         self.redis = get_redis()
-<<<<<<< HEAD
         
         # Try to initialize Docker runner, but continue without it if unavailable
         try:
@@ -40,9 +39,6 @@ class JobWorker:
             logger.warning("docker_runner_initialization_failed", error=str(e))
             self.runner = None
         
-=======
-        self.runner = DockerRunner()
->>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
         self.db = SessionLocal()
         self._should_exit = False
         self._worker_id = f"worker-{int(time.time() * 1000)}"
