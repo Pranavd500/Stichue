@@ -1,34 +1,89 @@
-INFO:     Started server process [24485]
+INFO:     Started server process [50345]
 INFO:     Waiting for application startup.
-2026-12-07 23:12:53 [info     ] app_startup                    version=0.1.0
-{"event": "database_tables_created", "logger": "app.main", "level": "info", "timestamp": "2026-12-07T17:42:53.545107Z"}
+2026-12-08 14:16:40 [info     ] app_startup                    version=0.1.0
+{"event": "database_tables_created", "logger": "app.main", "level": "info", "timestamp": "2026-12-08T08:46:40.326967Z"}
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-{"url": "redis://localhost:6379", "event": "redis_connected", "logger": "app.queue.redis_client", "level": "info", "timestamp": "2026-12-07T17:42:55.618118Z"}
-{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-07T17:42:55.672934Z"}
-{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-07T17:42:55.673175Z"}
-INFO:     127.0.0.1:57064 - "GET /health HTTP/1.1" 200 OK
-{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-07T17:43:59.216660Z"}
-{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-07T17:43:59.218084Z"}
-INFO:     127.0.0.1:57157 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65133 - "GET /problems HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65133 - "GET /problems HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65133 - "GET /problems/10 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65186 - "OPTIONS /submissions HTTP/1.1" 200 OK
-{"submission_id": 8, "problem_id": 10, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:43:29.728914Z"}
-{"submission_id": 8, "problem_id": 10, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:43:29.729663Z"}
-{"submission_id": 8, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:43:29.738893Z"}
-{"submission_id": 8, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:43:29.739156Z"}
-INFO:     127.0.0.1:65186 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:65186 - "GET /submissions/8 HTTP/1.1" 200 OK
-{"submission_id": 9, "problem_id": 10, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:43:40.789192Z"}
-{"submission_id": 9, "problem_id": 10, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:43:40.790076Z"}
-{"submission_id": 9, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:43:40.792049Z"}
-{"submission_id": 9, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:43:40.792167Z"}
-INFO:     127.0.0.1:65190 - "POST /submissions HTTP/1.1" 202 Accepted
-{"submission_id": 10, "problem_id": 10, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:43:41.622494Z"}
-{"submission_id": 10, "problem_id": 10, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:43:41.622727Z"}
-{"submission_id": 10, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:43:41.624542Z"}
-{"submission_id": 10, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:43:41.624723Z"}
-INFO:     127.0.0.1:65190 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:65190 - "GET /submissions/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65308 - "GET /problems/5 HTTP/1.1" 200 OK
+{"url": "redis://localhost:6379", "event": "redis_connected", "logger": "app.queue.redis_client", "level": "info", "timestamp": "2026-12-08T08:46:42.659099Z"}
+{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:46:42.820314Z"}
+{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-08T08:46:42.820597Z"}
+INFO:     127.0.0.1:65311 - "GET /health HTTP/1.1" 200 OK
+{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:46:48.718194Z"}
+{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-08T08:46:48.718776Z"}
+INFO:     127.0.0.1:65316 - "GET /health HTTP/1.1" 200 OK
+{"problem_id": 11, "slug": "add-numbers-1796719608", "event": "problem_created", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:46:48.744548Z"}
+INFO:     127.0.0.1:65317 - "POST /problems HTTP/1.1" 201 Created
+{"test_case_id": 10, "problem_id": 11, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:46:48.762811Z"}
+{"test_case_id": 11, "problem_id": 11, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:46:48.765886Z"}
+INFO:     127.0.0.1:65318 - "POST /problems/11/test-cases HTTP/1.1" 201 Created
+{"submission_id": 11, "problem_id": 11, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:46:48.780166Z"}
+{"submission_id": 11, "problem_id": 11, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:46:48.780268Z"}
+{"submission_id": 11, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:46:48.781077Z"}
+{"submission_id": 11, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:46:48.781132Z"}
+INFO:     127.0.0.1:65320 - "POST /submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:65324 - "GET /submissions/11 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65344 - "GET /problems/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65384 - "GET /problems HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65384 - "GET /problems/11 HTTP/1.1" 200 OK
+{"submission_id": 12, "problem_id": 11, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:47:33.215659Z"}
+{"submission_id": 12, "problem_id": 11, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:47:33.216279Z"}
+{"submission_id": 12, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:47:33.218116Z"}
+{"submission_id": 12, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:47:33.218231Z"}
+INFO:     127.0.0.1:65400 - "POST /submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:65400 - "GET /submissions/12 HTTP/1.1" 200 OK
+{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:48:04.990914Z"}
+{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-08T08:48:04.991550Z"}
+INFO:     127.0.0.1:65440 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65513 - "GET /submissions/11 HTTP/1.1" 200 OK
+{"problem_id": 12, "slug": "add-test-1796719768", "event": "problem_created", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:49:29.024728Z"}
+INFO:     127.0.0.1:49175 - "POST /problems HTTP/1.1" 201 Created
+{"test_case_id": 12, "problem_id": 12, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:49:33.565180Z"}
+{"test_case_id": 13, "problem_id": 12, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:49:33.570095Z"}
+INFO:     127.0.0.1:49182 - "POST /problems/12/test-cases HTTP/1.1" 201 Created
+{"submission_id": 13, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:49:38.910098Z"}
+{"submission_id": 13, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:49:38.910521Z"}
+{"submission_id": 13, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:49:38.911606Z"}
+{"submission_id": 13, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:49:38.911678Z"}
+INFO:     127.0.0.1:49186 - "POST /submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:49187 - "GET /submissions/13 HTTP/1.1" 200 OK
+{"submission_id": 14, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:50:33.108876Z"}
+{"submission_id": 14, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:33.109326Z"}
+{"submission_id": 14, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:50:33.110831Z"}
+{"submission_id": 14, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:33.110902Z"}
+INFO:     127.0.0.1:49287 - "POST /submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:49294 - "GET /submissions/14 HTTP/1.1" 200 OK
+{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:50:37.814785Z"}
+{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-08T08:50:37.815273Z"}
+INFO:     127.0.0.1:49295 - "GET /health HTTP/1.1" 200 OK
+{"submission_id": 15, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:50:43.803889Z"}
+{"submission_id": 15, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:43.804313Z"}
+{"submission_id": 15, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:50:43.806553Z"}
+{"submission_id": 15, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:43.806640Z"}
+INFO:     127.0.0.1:49310 - "POST /submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:49330 - "GET /submissions/15 HTTP/1.1" 200 OK
+{"submission_id": 16, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:50:57.008737Z"}
+{"submission_id": 16, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:57.008889Z"}
+{"submission_id": 16, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:50:57.009934Z"}
+{"submission_id": 16, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:57.010003Z"}
+INFO:     127.0.0.1:49339 - "POST /submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:49344 - "GET /submissions/16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49413 - "GET /problems HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49413 - "GET /problems/12 HTTP/1.1" 200 OK
+{"submission_id": 17, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:51:21.381114Z"}
+{"submission_id": 17, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:51:21.381424Z"}
+{"submission_id": 17, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:51:21.383272Z"}
+{"submission_id": 17, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:51:21.383392Z"}
+INFO:     127.0.0.1:49413 - "POST /submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:49413 - "GET /submissions/17 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49413 - "GET /problems/11 HTTP/1.1" 200 OK
+{"submission_id": 18, "problem_id": 11, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:51:29.553526Z"}
+{"submission_id": 18, "problem_id": 11, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:51:29.553831Z"}
+{"submission_id": 18, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:51:29.555573Z"}
+{"submission_id": 18, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:51:29.555754Z"}
+INFO:     127.0.0.1:49413 - "POST /submissions HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:49413 - "GET /submissions/18 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49481 - "GET /problems?difficulty=medium HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49481 - "GET /problems?difficulty=hard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49481 - "GET /problems?difficulty=hard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49481 - "GET /problems?difficulty=easy HTTP/1.1" 200 OK

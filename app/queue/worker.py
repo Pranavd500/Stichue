@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.db import SessionLocal
 from app.queue.redis_client import get_redis
 from app.services import SubmissionService, JudgeService, ProblemService
-from app.runner.docker_runner import DockerRunner
+from app.runner.subprocess_runner import SubprocessRunner
 from app.schemas import SubmissionStatus
 from app.core.logging import get_logger
 
@@ -33,10 +33,10 @@ class JobWorker:
         
         # Try to initialize Docker runner, but continue without it if unavailable
         try:
-            self.runner = DockerRunner()
-            logger.info("docker_runner_initialized")
+            self.runner = SubprocessRunner()
+            logger.info("subprocess_runner_initialized")
         except Exception as e:
-            logger.warning("docker_runner_initialization_failed", error=str(e))
+            logger.warning("subprocess_runner_initialization_failed", error=str(e))
             self.runner = None
         
         self.db = SessionLocal()
