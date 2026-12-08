@@ -1,0 +1,153 @@
+DEPLOY STICHUE TO CLOUD - QUICK GUIDE
+
+================================================================================
+EASIEST WAY: RAILWAY.APP
+================================================================================
+
+What is Railway?
+- Cloud platform for deploying apps
+- PostgreSQL database included
+- Redis cache included
+- SSL/HTTPS automatic
+- Very easy to use
+
+Cost: $5-20/month
+Time: 10 minutes
+Difficulty: Very Easy
+
+STEPS:
+
+1. Create GitHub account
+   https://github.com/signup
+
+2. Push your code to GitHub
+   git add .
+   git commit -m "Initial commit"
+   git push
+
+3. Create Procfile
+   cat > Procfile << 'PROCFILE'
+   web: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+   worker: python -m app.queue
+   PROCFILE
+
+4. Go to Railway
+   https://railway.app
+
+5. Sign up with GitHub
+   Click "Sign Up" → Select "GitHub" → Authorize
+
+6. Create new project
+   Click "New Project" → "Deploy from GitHub repo"
+   Select "stichue" repo
+
+7. Add PostgreSQL
+   Click "New" → Search "PostgreSQL" → Add
+
+8. Add Redis
+   Click "New" → Search "Redis" → Add
+
+9. Wait for deployment
+   Status should turn green (5-10 minutes)
+
+10. Copy your URL
+    Click on "web" service
+    Copy the deployment URL
+    Example: https://stichue-prod.railway.app
+
+11. Done! Your app is live!
+    Open the URL in browser
+    Should work exactly like localhost
+
+================================================================================
+OTHER OPTIONS
+================================================================================
+
+DigitalOcean: $12/month, 30 minutes
+- More control
+- Use Docker
+- Configure Nginx
+- Add SSL manually
+
+Heroku: $31+/month, 15 minutes
+- Easy deployment
+- More expensive
+
+AWS: $6-15/month, 45 minutes
+- Most powerful
+- Complex setup
+
+See DEPLOY_TO_CLOUD.md for full details
+
+================================================================================
+TOTAL MONTHLY COSTS
+================================================================================
+
+Railway.app:
+- $5-20/month (all-in-one)
+
+DigitalOcean:
+- $12/month server
+- Domain: $0.50/month
+- Total: $12/month
+
+Heroku:
+- $31+/month
+
+================================================================================
+WITH CUSTOM DOMAIN
+================================================================================
+
+1. Buy domain ($5-15/year)
+   namecheap.com (recommended)
+   godaddy.com
+   gandi.net
+
+2. Configure on Railway
+   Dashboard → Settings → Add custom domain
+   Update DNS at registrar
+   Wait 24 hours
+
+3. Your app now has: https://yourdomain.com
+
+================================================================================
+WHAT HAPPENS AFTER DEPLOYMENT
+================================================================================
+
+Your app is now on the internet!
+
+- URL: https://stichue-prod.railway.app
+- Share with anyone
+- Works 24/7
+- Automatic SSL/HTTPS
+- Real-time logs
+- Auto-restart if crashes
+
+================================================================================
+IF SOMETHING BREAKS
+================================================================================
+
+Check logs:
+railway logs
+
+Restart:
+railway restart
+
+Need more help?
+See DEPLOY_TO_CLOUD.md
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Read: DEPLOY_TO_CLOUD.md (complete guide)
+2. Create GitHub account
+3. Push your code
+4. Create Railway account
+5. Deploy in 10 minutes
+6. Share your URL!
+
+================================================================================
+
+Ready? Go to: https://railway.app
+
