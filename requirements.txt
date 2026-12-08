@@ -13,7 +13,3 @@ pytest-asyncio==0.21.1
 httpx==0.25.2
 python-dotenv==1.0.0
 python-multipart==0.0.6
-<<<<<<< HEAD
-
-=======
->>>>>>> dba7a3177cd1db7a9c3996261f222030ce08c89a
