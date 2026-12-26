@@ -1,0 +1,252 @@
+════════════════════════════════════════════════════════════════════════════════
+STICHUE DEPLOYMENT - QUICK REFERENCE CARD
+════════════════════════════════════════════════════════════════════════════════
+
+FULL GUIDE: https://github.com/Pranavd500/Stichue/blob/main/DEPLOY_STEP_BY_STEP.md
+
+════════════════════════════════════════════════════════════════════════════════
+14 DEPLOYMENT STEPS (30 MINUTES)
+════════════════════════════════════════════════════════════════════════════════
+
+1️⃣  GitHub Account      → https://github.com/signup
+2️⃣  Verify Code         → https://github.com/Pranavd500/Stichue
+3️⃣  Render Account      → https://render.com/register (use GitHub)
+4️⃣  Web Service         → https://dashboard.render.com → New → Web Service
+                         Name: stichue-api
+                         Start: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+5️⃣  PostgreSQL DB       → https://dashboard.render.com → New → PostgreSQL
+                         Name: stichue-db
+                         Free plan
+6️⃣  Redis Cache         → https://dashboard.render.com → New → Redis
+                         Name: stichue-redis
+                         Free plan
+7️⃣  Environment Vars    → Click stichue-api → Environment
+                         DATABASE_URL = [from stichue-db]
+                         REDIS_URL = [from stichue-redis]
+8️⃣  Background Worker   → https://dashboard.render.com → New → Background Worker
+                         Name: stichue-worker
+                         Start: python -m app.queue
+9️⃣  Worker Env Vars     → Click stichue-worker → Environment
+                         DATABASE_URL = [same as step 7]
+                         REDIS_URL = [same as step 7]
+🔟 Verify Services      → https://dashboard.render.com
+                         All 4 services should be GREEN ✅
+1️⃣1️⃣ Get Your URL       → Click stichue-api → Copy URL at top
+1️⃣2️⃣ Test API           → Open: https://your-url.onrender.com/health
+1️⃣3️⃣ Deploy Web UI      → Push to GitHub (or access locally)
+1️⃣4️⃣ Test Submit Code   → Create problem → Submit code → Get verdict
+
+════════════════════════════════════════════════════════════════════════════════
+URLS YOU NEED
+════════════════════════════════════════════════════════════════════════════════
+
+GitHub Account:        https://github.com/signup
+Your Repository:       https://github.com/Pranavd500/Stichue
+Render.com:            https://render.com
+Render Dashboard:      https://dashboard.render.com
+Your App URL:          https://stichue-api-xxxx.onrender.com (after deploy)
+
+════════════════════════════════════════════════════════════════════════════════
+WHAT TO FILL IN EACH STEP
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 4: Web Service
+├─ Name:                stichue-api
+├─ Environment:         Python 3
+├─ Region:              Oregon (or closest)
+├─ Branch:              main
+├─ Build Command:       pip install -r requirements.txt
+└─ Start Command:       uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
+STEP 5: PostgreSQL
+├─ Name:                stichue-db
+├─ Database:            stichue
+├─ User:                stichue
+├─ Region:              Same as web service (Oregon)
+└─ Plan:                Free
+
+STEP 6: Redis
+├─ Name:                stichue-redis
+├─ Region:              Same as web service (Oregon)
+└─ Plan:                Free
+
+STEP 7: Environment Variables (For Web Service)
+├─ DATABASE_URL = postgresql://stichue:xxxx@host:5432/stichue
+└─ REDIS_URL = redis://default:xxxx@host:10234
+
+STEP 8: Background Worker
+├─ Name:                stichue-worker
+├─ Environment:         Python 3
+├─ Region:              Same as web service (Oregon)
+├─ Branch:              main
+├─ Build Command:       pip install -r requirements.txt
+└─ Start Command:       python -m app.queue
+
+STEP 9: Environment Variables (For Worker)
+├─ DATABASE_URL = [same as step 7]
+└─ REDIS_URL = [same as step 7]
+
+════════════════════════════════════════════════════════════════════════════════
+HOW TO GET DATABASE URLS (Step 7)
+════════════════════════════════════════════════════════════════════════════════
+
+For DATABASE_URL:
+1. Click "stichue-db" in dashboard
+2. Look for "External Database URL"
+3. Copy entire URL starting with postgresql://
+
+For REDIS_URL:
+1. Click "stichue-redis" in dashboard
+2. Look for "Redis URL" or "Internal URL"
+3. Copy entire URL starting with redis://
+
+════════════════════════════════════════════════════════════════════════════════
+SUCCESS INDICATORS (Check These)
+════════════════════════════════════════════════════════════════════════════════
+
+After Step 10:
+✅ stichue-api      shows "Live" (GREEN)
+✅ stichue-db       shows "Available" (GREEN)
+✅ stichue-redis    shows "Available" (GREEN)
+✅ stichue-worker   shows running (GREEN)
+
+After Step 12:
+✅ https://your-url.onrender.com/health returns {"status": "ok"}
+✅ Can create problems via API
+✅ Can submit code via API
+✅ Worker processes submissions
+
+════════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING QUICK FIXES
+════════════════════════════════════════════════════════════════════════════════
+
+RED/YELLOW SERVICE?
+→ Click service → Logs → Look for error message
+
+"Connection refused"?
+→ Check environment variables are set correctly
+→ Verify DATABASE_URL and REDIS_URL are copied without spaces
+
+"ModuleNotFoundError"?
+→ Check requirements.txt has all dependencies
+→ Ensure python-multipart is in list
+
+"Cannot connect to database"?
+→ DATABASE_URL is wrong or not set
+→ Copy exact URL from stichue-db service
+
+Worker keeps crashing?
+→ Click worker → Logs → Look for error
+→ Fix code → Push to GitHub → Render auto-redeploys
+
+════════════════════════════════════════════════════════════════════════════════
+AFTER DEPLOYMENT
+════════════════════════════════════════════════════════════════════════════════
+
+Your App:
+- Runs 24/7
+- Automatically updated from GitHub (push → auto-deploy in 2-3 min)
+- Scales automatically
+- Backups included
+- SSL/HTTPS included
+
+Auto-Updates:
+git add .
+git commit -m "My changes"
+git push
+→ Render detects changes
+→ Auto-rebuilds in 2-3 minutes
+→ Redeploys automatically
+
+Storage:
+- 1 GB PostgreSQL (enough for 1M+ problems)
+- 1 GB Redis cache
+- Unlimited temporary files
+- See STORAGE_EXPLAINED.md for details
+
+════════════════════════════════════════════════════════════════════════════════
+COSTS
+════════════════════════════════════════════════════════════════════════════════
+
+FREE TIER (What you use):
+- Web Service (Python):     $0
+- PostgreSQL 1GB:           $0
+- Redis 1GB:                $0
+- Backups:                  $0
+─────────────────────────────
+TOTAL:                      $0/month
+
+OPTIONAL CUSTOM DOMAIN (Years later if needed):
+- Domain registration:      $5-15/year (namecheap.com)
+- Render doesn't charge extra for custom domain
+
+════════════════════════════════════════════════════════════════════════════════
+DOCUMENTATION FILES
+════════════════════════════════════════════════════════════════════════════════
+
+Main Guide:              DEPLOY_STEP_BY_STEP.md ← START HERE
+Quick Reference:         DEPLOY_NOW.txt
+Storage Explained:       STORAGE_EXPLAINED.md
+Local Development:       LOCAL_DEVELOPMENT.md
+Free Options:            DEPLOY_FREE.md
+Quick Reference:         README_QUICK.md
+Project Status:          PROJECT_COMPLETE.md
+
+════════════════════════════════════════════════════════════════════════════════
+KEYBOARD SHORTCUTS
+════════════════════════════════════════════════════════════════════════════════
+
+Copy text:              Ctrl+C (Windows) or Cmd+C (Mac)
+Paste text:             Ctrl+V (Windows) or Cmd+V (Mac)
+Terminal command:       curl command to test API
+
+════════════════════════════════════════════════════════════════════════════════
+TIME ESTIMATES
+════════════════════════════════════════════════════════════════════════════════
+
+Step 1-3:  5 minutes (setup accounts)
+Step 4:    5 minutes (create web service, wait for deploy)
+Step 5:    3 minutes (create PostgreSQL, wait for available)
+Step 6:    2 minutes (create Redis, wait for available)
+Step 7:    5 minutes (connect databases - IMPORTANT!)
+Step 8:    3 minutes (create worker, wait for start)
+Step 9:    2 minutes (add worker env vars)
+Step 10:   5 minutes (verify all running)
+Step 11:   1 minute (get your URL)
+Step 12:   5 minutes (test)
+Step 13:   0 minutes (optional - skip if you want)
+Step 14:   2 minutes (final test)
+─────────────────────────────
+TOTAL:    30-40 minutes ✅
+
+════════════════════════════════════════════════════════════════════════════════
+WHAT YOUR APP WILL DO
+════════════════════════════════════════════════════════════════════════════════
+
+✅ Run online 24/7
+✅ Execute code in 5 languages (Python, JS, Java, C++, C)
+✅ Store unlimited problems in database
+✅ Store unlimited submissions
+✅ Show instant verdicts (ACCEPTED, WRONG_ANSWER, etc.)
+✅ Have SSL/HTTPS (secure)
+✅ Auto-backup data daily
+✅ Auto-scale if needed
+✅ Auto-update from GitHub
+
+════════════════════════════════════════════════════════════════════════════════
+YOU'RE READY!
+════════════════════════════════════════════════════════════════════════════════
+
+Everything is configured.
+All files are pushed to GitHub.
+Documentation is complete.
+
+Just follow the 14 steps above.
+
+30 minutes from now, your app is LIVE! 🚀
+
+Questions? Read DEPLOY_STEP_BY_STEP.md
+
+Let's go! → https://render.com
+
+════════════════════════════════════════════════════════════════════════════════
