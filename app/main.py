@@ -59,7 +59,8 @@ def create_app() -> FastAPI:
     app.include_router(submissions.router, prefix="", tags=["submissions"])
 
     # Serve static files (UI)
-    root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    # __file__ is app/main.py, so dirname once gives us app/, dirname again gives us project root
+    root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     index_html = os.path.join(root_dir, "index.html")
     
     if os.path.exists(index_html):
