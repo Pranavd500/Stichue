@@ -43,10 +43,15 @@ def create_submission(request: SubmissionRequest, db: Session = Depends(get_db))
         submission = SubmissionService.create_submission(db, request)
         logger.info("submission_created", submission_id=submission.id, problem_id=request.problem_id)
         
-        # 5. Enqueue job to Redis
-        producer = JobProducer()
-        producer.enqueue_job(submission.id)
-        logger.info("job_enqueued", submission_id=submission.id)
+        # 5. Enqueue job to Redis (non-blocking, log errors but don't fail)
+        try:
+            producer = JobProducer()
+            producer.enqueue_job(submission.id)
+            logger.info("job_enqueued", submission_id=submission.id)
+        except Exception as e:
+            logger.warning("job_enqueue_failed", submission_id=submission.id, error=str(e))
+            # Even if Redis fails, we still return success since submission was created
+            # Workers may need to poll database for jobs instead
         
         # 6. Return 202 with submission ID
         return SubmissionResponse(
@@ -60,7 +65,6 @@ def create_submission(request: SubmissionRequest, db: Session = Depends(get_db))
         error_msg = str(e)
         tb = traceback.format_exc()
         logger.error("submission_creation_failed", error=error_msg, traceback=tb)
-        # Return error details for debugging
         raise HTTPException(status_code=500, detail=f"Failed to create submission: {error_msg}")
 
 
