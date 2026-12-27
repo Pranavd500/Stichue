@@ -51,36 +51,47 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    # Include routers
+    # Include routers (these will match first due to explicit paths)
     app.include_router(health.router, prefix="", tags=["health"])
     app.include_router(languages.router, prefix="", tags=["languages"])
     app.include_router(run.router, prefix="", tags=["execution"])
     app.include_router(problems.router, prefix="", tags=["problems"])
     app.include_router(submissions.router, prefix="", tags=["submissions"])
 
-    @app.get("/")
-    def root():
-        """Root endpoint."""
-        return {"message": f"Welcome to {settings.app_name}"}
-
     # Serve static files (UI)
     root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     index_html = os.path.join(root_dir, "index.html")
     
     if os.path.exists(index_html):
-        # Serve index.html for all non-API routes
+        # Mount static files
+        app.mount("/static", StaticFiles(directory=root_dir), name="static")
+        
+        # Serve index.html for root and all non-API routes (catch-all, lowest priority)
         @app.get("/{path:path}")
         async def serve_ui(path: str):
             """Serve UI for all routes."""
-            if path.startswith("api/") or path in ["health", "languages", "run", "problems", "submissions"]:
+            # Don't serve UI for API endpoints
+            if any(path.startswith(prefix) for prefix in [
+                "health", "languages", "run", "problems", "submissions",
+                "docs", "openapi.json", "redoc"
+            ]):
                 return {"error": "Not found"}
             # Return index.html for UI routes
             with open(index_html) as f:
                 from fastapi.responses import HTMLResponse
                 return HTMLResponse(content=f.read())
         
-        # Mount static files
-        app.mount("/static", StaticFiles(directory=root_dir), name="static")
+        @app.get("/")
+        async def root():
+            """Serve index.html at root."""
+            with open(index_html) as f:
+                from fastapi.responses import HTMLResponse
+                return HTMLResponse(content=f.read())
+    else:
+        @app.get("/")
+        def root():
+            """Root endpoint."""
+            return {"message": f"Welcome to {settings.app_name}"}
 
     return app
 
