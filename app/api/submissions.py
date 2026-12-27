@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 import traceback
 
 from app.api.dependencies import get_db
-from app.services import SubmissionService, ProblemService
+from app.services import SubmissionService, ProblemService, JudgeService
 from app.queue.producer import JobProducer
 from app.schemas.execution import SubmissionRequest, SubmissionResponse, SubmissionDetail, TestResultDetail
 from app.schemas import SubmissionStatus
@@ -19,9 +19,10 @@ logger = get_logger(__name__)
 @router.post("/submissions", status_code=status.HTTP_202_ACCEPTED, response_model=SubmissionResponse)
 def create_submission(request: SubmissionRequest, db: Session = Depends(get_db)):
     """
-    Submit solution for judging (async).
+    Submit solution for judging.
     
-    Returns 202 Accepted with submission ID and job enqueued.
+    Processes synchronously for immediate results.
+    Returns 202 Accepted with submission ID and results.
     """
     try:
         # 1. Validate problem exists
@@ -39,21 +40,24 @@ def create_submission(request: SubmissionRequest, db: Session = Depends(get_db))
         if len(request.code) > max_code_size:
             raise HTTPException(status_code=400, detail="Code size exceeds limit")
         
-        # 4. Create submission with QUEUED status
+        # 4. Create submission
         submission = SubmissionService.create_submission(db, request)
         logger.info("submission_created", submission_id=submission.id, problem_id=request.problem_id)
         
-        # 5. Enqueue job to Redis (non-blocking, log errors but don't fail)
+        # 5. Process submission synchronously
         try:
-            producer = JobProducer()
-            producer.enqueue_job(submission.id)
-            logger.info("job_enqueued", submission_id=submission.id)
+            _execute_submission_sync(db, submission.id, problem)
         except Exception as e:
-            logger.warning("job_enqueue_failed", submission_id=submission.id, error=str(e))
-            # Even if Redis fails, we still return success since submission was created
-            # Workers may need to poll database for jobs instead
+            logger.warning("sync_execution_failed", submission_id=submission.id, error=str(e))
+            # Even if sync fails, try async via Redis
+            try:
+                producer = JobProducer()
+                producer.enqueue_job(submission.id)
+                logger.info("job_enqueued_as_fallback", submission_id=submission.id)
+            except:
+                pass
         
-        # 6. Return 202 with submission ID
+        # Return submission response
         return SubmissionResponse(
             id=submission.id,
             status=SubmissionStatus.QUEUED,
@@ -68,13 +72,73 @@ def create_submission(request: SubmissionRequest, db: Session = Depends(get_db))
         raise HTTPException(status_code=500, detail=f"Failed to create submission: {error_msg}")
 
 
+def _execute_submission_sync(db: Session, submission_id: int, problem):
+    """Execute submission synchronously."""
+    try:
+        from app.runner.subprocess_runner import SubprocessRunner
+        
+        submission = SubmissionService.get_submission(db, submission_id)
+        if not submission:
+            return
+        
+        SubmissionService.mark_running(db, submission_id)
+        
+        test_cases = ProblemService.get_test_cases(db, problem.id)
+        if not test_cases:
+            SubmissionService.mark_failed(db, submission_id, "No test cases")
+            return
+        
+        runner = SubprocessRunner()
+        verdicts = []
+        total_time_ms = 0
+        max_memory_kb = 0
+        
+        for test_case in test_cases:
+            try:
+                exec_result = runner.execute(
+                    language=submission.language,
+                    code=submission.source_code,
+                    stdin=test_case.input,
+                    time_limit_ms=problem.time_limit_ms,
+                    memory_limit_mb=problem.memory_limit_mb,
+                )
+                
+                verdict = JudgeService.evaluate(exec_result, test_case.expected_output)
+                verdicts.append(verdict)
+                
+                total_time_ms += exec_result.time_ms
+                max_memory_kb = max(max_memory_kb, exec_result.memory_kb)
+                
+                SubmissionService.save_result(
+                    db, submission_id, test_case.id, verdict.value,
+                    stdout=exec_result.stdout, stderr=exec_result.stderr,
+                    exit_code=exec_result.exit_code,
+                    time_ms=exec_result.time_ms, memory_kb=exec_result.memory_kb,
+                )
+                
+                if verdict.value != "ACCEPTED":
+                    break
+                    
+            except Exception as e:
+                logger.error("test_case_error", submission_id=submission_id, error=str(e))
+                verdicts.append("INTERNAL_ERROR")
+                break
+        
+        final_verdict = JudgeService.aggregate_verdicts(verdicts)
+        SubmissionService.mark_completed(db, submission_id, final_verdict.value, total_time_ms, max_memory_kb)
+        
+        logger.info("submission_completed", submission_id=submission_id, verdict=final_verdict.value)
+    except Exception as e:
+        logger.error("sync_execution_error", submission_id=submission_id, error=str(e))
+        SubmissionService.mark_failed(db, submission_id, str(e))
+
+
 @router.get("/submissions/{submission_id}", response_model=SubmissionDetail)
 def get_submission(submission_id: int, db: Session = Depends(get_db)):
     """
     Get submission status and results.
     
     If completed, includes per-test results.
-    Hidden test results are not shown.
     """
     try:
         submission = SubmissionService.get_submission(db, submission_id)
