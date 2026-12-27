@@ -2,7 +2,9 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
+import os
 
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
@@ -60,6 +62,25 @@ def create_app() -> FastAPI:
     def root():
         """Root endpoint."""
         return {"message": f"Welcome to {settings.app_name}"}
+
+    # Serve static files (UI)
+    root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    index_html = os.path.join(root_dir, "index.html")
+    
+    if os.path.exists(index_html):
+        # Serve index.html for all non-API routes
+        @app.get("/{path:path}")
+        async def serve_ui(path: str):
+            """Serve UI for all routes."""
+            if path.startswith("api/") or path in ["health", "languages", "run", "problems", "submissions"]:
+                return {"error": "Not found"}
+            # Return index.html for UI routes
+            with open(index_html) as f:
+                from fastapi.responses import HTMLResponse
+                return HTMLResponse(content=f.read())
+        
+        # Mount static files
+        app.mount("/static", StaticFiles(directory=root_dir), name="static")
 
     return app
 
