@@ -52,6 +52,28 @@ LANGUAGES = {
         default_time_limit_ms=1000,
         default_memory_limit_mb=256,
     ),
+    "c": LanguageConfig(
+        id="c",
+        display_name="C (GCC 13)",
+        image="stichue/runner-c:13",
+        version="13.2.0",
+        source_file="main.c",
+        compile_cmd="gcc -O2 -Wall main.c -o main",
+        run_cmd="./main",
+        default_time_limit_ms=1000,
+        default_memory_limit_mb=256,
+    ),
+    "java": LanguageConfig(
+        id="java",
+        display_name="Java 17",
+        image="stichue/runner-java:17",
+        version="17.0.1",
+        source_file="Solution.java",
+        compile_cmd="javac Solution.java",
+        run_cmd="java Solution",
+        default_time_limit_ms=3000,
+        default_memory_limit_mb=512,
+    ),
 }
 
 
