@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stichue - Online Judge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -79,7 +81,7 @@
             letter-spacing: 0.5px;
         }
         
-        input, textarea, select {
+        input, select {
             background: #0d1117;
             color: #c9d1d9;
             border: 1px solid #30363d;
@@ -92,7 +94,7 @@
             transition: border-color 0.2s;
         }
         
-        input:focus, textarea:focus, select:focus {
+        input:focus, select:focus {
             outline: none;
             border-color: #58a6ff;
             background: #0d1117;
@@ -190,12 +192,86 @@
             color: #f85149;
         }
         
-        textarea {
-            font-size: 12px;
-            min-height: 250px;
-            font-family: 'Monaco', 'Menlo', monospace;
-            resize: vertical;
+        /* Code Editor Styling */
+        .code-editor-wrapper {
+            position: relative;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            background: #0d1117;
         }
+        
+        .code-editor {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            tab-size: 4;
+        }
+        
+        .code-textarea {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            background: transparent;
+            color: #c9d1d9;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            tab-size: 4;
+            z-index: 2;
+            caret-color: #58a6ff;
+        }
+        
+        .code-highlight {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            background: #0d1117;
+            color: #c9d1d9;
+            border: none;
+            outline: none;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .code-highlight pre {
+            margin: 0;
+            background: transparent;
+        }
+        
+        .code-highlight code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        
+        .hljs { background: transparent; }
+        .hljs-string { color: #79c0ff; }
+        .hljs-number { color: #79c0ff; }
+        .hljs-literal { color: #79c0ff; }
+        .hljs-attr { color: #79c0ff; }
+        .hljs-name { color: #ff7b72; }
+        .hljs-type { color: #ff7b72; }
+        .hljs-string { color: #a5d6ff; }
+        .hljs-title { color: #d2d2d2; }
+        .hljs-params { color: #c9d1d9; }
+        .hljs-built_in { color: #ff7b72; }
+        .hljs-keyword { color: #ff7b72; }
+        .hljs-variable { color: #c9d1d9; }
         
         .result {
             padding: 15px;
@@ -449,8 +525,15 @@
                             <option value="c">C</option>
                         </select>
                         
-                        <label>Code</label>
-                        <textarea id="code" placeholder="Write your code here..."></textarea>
+                        <label>Code (with Syntax Highlighting)</label>
+                        <div class="code-editor-wrapper">
+                            <div class="code-editor">
+                                <div class="code-highlight">
+                                    <pre><code id="highlightCode" class="language-python"></code></pre>
+                                </div>
+                                <textarea id="code" class="code-textarea" placeholder="Write your code here..." spellcheck="false"></textarea>
+                            </div>
+                        </div>
                         
                         <button onclick="submitSolution()">Submit</button>
                     </div>
@@ -471,6 +554,40 @@
         const API_URL = window.location.origin;
         let selectedProblemId = null;
         let submissionCheckInterval = null;
+        
+        // Syntax highlighting for code editor
+        const codeTextarea = document.getElementById('code');
+        const highlightCode = document.getElementById('highlightCode');
+        const languageSelect = document.getElementById('language');
+        
+        function updateHighlight() {
+            highlightCode.textContent = codeTextarea.value;
+            highlightCode.className = 'language-' + languageSelect.value;
+            hljs.highlightElement(highlightCode);
+        }
+        
+        // Auto-indent on Tab key
+        codeTextarea.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = this.selectionStart;
+                const end = this.selectionEnd;
+                
+                this.value = this.value.substring(0, start) + '\t' + this.value.substring(end);
+                this.selectionStart = this.selectionEnd = start + 1;
+                updateHighlight();
+            }
+        });
+        
+        // Update highlight on input
+        codeTextarea.addEventListener('input', updateHighlight);
+        languageSelect.addEventListener('change', updateHighlight);
+        
+        // Scroll sync
+        codeTextarea.addEventListener('scroll', function() {
+            highlightCode.parentElement.scrollLeft = this.scrollLeft;
+            highlightCode.parentElement.scrollTop = this.scrollTop;
+        });
         
         async function loadProblems() {
             const difficulty = document.getElementById('difficultyFilter').value;
@@ -541,6 +658,7 @@
                 }
                 
                 document.getElementById('code').value = '';
+                updateHighlight();
                 document.getElementById('result').classList.remove('show');
             } catch (error) {
                 console.error('Error loading problem:', error);
