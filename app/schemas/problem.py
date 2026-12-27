@@ -29,6 +29,7 @@ class ProblemCreate(BaseModel):
     difficulty: str  # easy | medium | hard
     time_limit_ms: int = 2000
     memory_limit_mb: int = 128
+    test_cases: Optional[List[TestCaseCreate]] = None
 
 
 class ProblemUpdate(BaseModel):
