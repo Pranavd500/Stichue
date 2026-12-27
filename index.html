@@ -117,10 +117,6 @@
             border-color: #3fb950;
         }
         
-        button:active {
-            background: #238636;
-        }
-        
         .problem-list {
             display: flex;
             flex-direction: column;
@@ -190,8 +186,8 @@
             color: #f85149;
         }
         
-        /* Code Editor with Syntax Highlighting */
-        .code-editor-container {
+        /* Synced Code Editor */
+        .editor-wrapper {
             position: relative;
             border: 1px solid #30363d;
             border-radius: 6px;
@@ -199,36 +195,40 @@
             margin-bottom: 12px;
             background: #0d1117;
             height: 250px;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
         }
         
-        .code-background {
+        .editor-wrapper textarea,
+        .editor-wrapper pre {
+            margin: 0;
+            padding: 12px;
+            border: none;
+            font-family: inherit;
+            font-size: inherit;
+            line-height: inherit;
+            tab-size: 4;
+        }
+        
+        .editor-background {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background: #0d1117;
-            padding: 12px;
+            color: #8b949e;
             pointer-events: none;
             overflow: hidden;
-            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
-            font-size: 12px;
-            line-height: 1.5;
-            white-space: pre-wrap;
+            white-space: pre;
             word-wrap: break-word;
-            tab-size: 4;
-            z-index: 1;
+            z-index: 0;
         }
         
-        .code-highlight {
-            color: #c9d1d9;
+        .editor-background code {
+            display: block;
         }
-        
-        .keyword { color: #ff7b72; font-weight: bold; }
-        .string { color: #a5d6ff; }
-        .number { color: #79c0ff; }
-        .comment { color: #8b949e; }
-        .function { color: #d2a8ff; }
         
         textarea#code {
             position: absolute;
@@ -241,16 +241,15 @@
             caret-color: #58a6ff;
             border: none;
             outline: none;
-            padding: 12px;
-            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
-            font-size: 12px;
-            line-height: 1.5;
             resize: none;
+            z-index: 1;
             overflow: hidden;
-            tab-size: 4;
-            z-index: 2;
-            border-radius: 6px;
         }
+        
+        .token-keyword { color: #ff7b72; font-weight: bold; }
+        .token-string { color: #a5d6ff; }
+        .token-number { color: #79c0ff; }
+        .token-comment { color: #8b949e; }
         
         .result {
             padding: 15px;
@@ -323,8 +322,6 @@
         
         .test-case:last-child {
             border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
         }
         
         .test-case strong {
@@ -424,29 +421,6 @@
         .test-result-label.failed {
             color: #f85149;
         }
-        
-        @media (max-width: 1200px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .left-panel {
-                border-right: none;
-                border-bottom: 1px solid #30363d;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-            
-            .sidebar {
-                border-right: none;
-                border-bottom: 1px solid #30363d;
-                max-height: 150px;
-            }
-        }
     </style>
 </head>
 <body>
@@ -504,12 +478,12 @@
                             <option value="c">C</option>
                         </select>
                         
-                        <label>Code (with Syntax Highlighting & Auto-Indent with TAB)</label>
-                        <div class="code-editor-container">
-                            <div class="code-background">
-                                <div id="highlight" class="code-highlight"></div>
+                        <label>Code (TAB for indent, Syntax Highlighting)</label>
+                        <div class="editor-wrapper">
+                            <div class="editor-background">
+                                <code id="highlight"></code>
                             </div>
-                            <textarea id="code" placeholder="Write your code here (Press TAB for indent)..." spellcheck="false"></textarea>
+                            <textarea id="code" placeholder="Write your code here..." spellcheck="false"></textarea>
                         </div>
                         
                         <button onclick="submitSolution()">Submit</button>
@@ -532,54 +506,55 @@
         let selectedProblemId = null;
         let submissionCheckInterval = null;
         
-        const codeTextarea = document.getElementById('code');
-        const highlightDiv = document.getElementById('highlight');
+        const textarea = document.getElementById('code');
+        const highlight = document.getElementById('highlight');
         
-        // Python keywords to highlight
-        const pythonKeywords = /\b(if|else|elif|for|while|def|class|return|import|from|try|except|finally|with|as|pass|break|continue|and|or|not|in|is|True|False|None|lambda|yield|assert|del|global|nonlocal)\b/g;
-        const stringPattern = /(['"`])(?:(?=(\\?))\2.)*?\1/g;
-        const numberPattern = /\b\d+\.?\d*\b/g;
-        const commentPattern = /#.*/g;
-        
-        function highlightCode() {
-            let code = codeTextarea.value;
-            
-            // Escape HTML
-            let highlighted = code
+        // Tokenize and highlight code
+        function highlightCode(code) {
+            let result = code
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
             
-            // Highlight in order: comments, strings, numbers, keywords
-            highlighted = highlighted
-                .replace(commentPattern, '<span class="comment">$&</span>')
-                .replace(stringPattern, '<span class="string">$&</span>')
-                .replace(numberPattern, '<span class="number">$&</span>')
-                .replace(pythonKeywords, '<span class="keyword">$&</span>');
+            const keywords = /\b(if|else|elif|for|while|def|class|return|import|from|try|except|finally|with|as|pass|break|continue|and|or|not|in|is|True|False|None|lambda|yield|assert|del|global|nonlocal)\b/g;
+            const strings = /(["'`])((?:\\.|(?!\1).)*?)\1/g;
+            const numbers = /\b\d+\.?\d*\b/g;
+            const comments = /#.*/g;
             
-            highlightDiv.innerHTML = highlighted;
+            // Replace in order (comments first to avoid highlighting inside them)
+            result = result.replace(comments, '<span class="token-comment">$&</span>');
+            result = result.replace(strings, '<span class="token-string">$&</span>');
+            result = result.replace(numbers, '<span class="token-number">$&</span>');
+            result = result.replace(keywords, '<span class="token-keyword">$&</span>');
+            
+            return result;
         }
         
-        // Handle Tab key for indentation
-        codeTextarea.addEventListener('keydown', function(e) {
+        // Update highlighting
+        function updateHighlight() {
+            highlight.innerHTML = highlightCode(textarea.value);
+        }
+        
+        // Handle Tab key
+        textarea.addEventListener('keydown', function(e) {
             if (e.key === 'Tab') {
                 e.preventDefault();
                 const start = this.selectionStart;
                 const end = this.selectionEnd;
                 
-                this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
-                this.selectionStart = this.selectionEnd = start + 4;
-                highlightCode();
+                this.value = this.value.substring(0, start) + '\t' + this.value.substring(end);
+                this.selectionStart = this.selectionEnd = start + 1;
+                updateHighlight();
             }
         });
         
-        // Update highlighting on input
-        codeTextarea.addEventListener('input', highlightCode);
+        // Update on input
+        textarea.addEventListener('input', updateHighlight);
         
         // Sync scroll
-        codeTextarea.addEventListener('scroll', function() {
-            highlightDiv.parentElement.scrollLeft = this.scrollLeft;
-            highlightDiv.parentElement.scrollTop = this.scrollTop;
+        textarea.addEventListener('scroll', function() {
+            highlight.parentElement.scrollLeft = this.scrollLeft;
+            highlight.parentElement.scrollTop = this.scrollTop;
         });
         
         async function loadProblems() {
@@ -651,7 +626,7 @@
                 }
                 
                 document.getElementById('code').value = '';
-                highlightCode();
+                updateHighlight();
                 document.getElementById('result').classList.remove('show');
             } catch (error) {
                 console.error('Error loading problem:', error);
@@ -727,10 +702,10 @@
                         
                         if (submission.verdict === 'ACCEPTED') {
                             resultDiv.classList.add('success');
-                            resultHtml = `<strong>Accepted</strong><br>Time: ${submission.total_time_ms}ms`;
+                            resultHtml = `<strong>✅ Accepted</strong><br>Time: ${submission.total_time_ms}ms`;
                         } else {
                             resultDiv.classList.add('error');
-                            resultHtml = `<strong>${submission.verdict}</strong>`;
+                            resultHtml = `<strong>❌ ${submission.verdict}</strong>`;
                         }
                         
                         if (submission.results && submission.results.length > 0) {
@@ -739,9 +714,9 @@
                                 const passed = r.verdict === 'ACCEPTED';
                                 resultHtml += `
                                     <div class="test-result-item ${passed ? 'passed' : 'failed'}">
-                                        <div class="test-result-label ${passed ? 'passed' : 'failed'}">Test ${i + 1}: ${r.verdict}</div>
+                                        <div class="test-result-label ${passed ? 'passed' : 'failed'}">${passed ? '✓' : '✗'} Test ${i + 1}: ${r.verdict}</div>
                                         <div style="font-size: 11px; color: #8b949e;">Time: ${r.time_ms}ms</div>
-                                        ${r.stdout ? `<div style="margin-top: 4px; word-break: break-all;">Output: ${r.stdout.substring(0, 50)}${r.stdout.length > 50 ? '...' : ''}</div>` : ''}
+                                        ${r.stdout ? `<div style="margin-top: 4px; word-break: break-all;">Output: ${r.stdout.substring(0, 100)}${r.stdout.length > 100 ? '...' : ''}</div>` : ''}
                                     </div>
                                 `;
                             });
@@ -753,7 +728,7 @@
                         clearInterval(submissionCheckInterval);
                         resultDiv.classList.remove('pending');
                         resultDiv.classList.add('error');
-                        resultDiv.innerHTML = '<strong>Submission failed</strong>';
+                        resultDiv.innerHTML = '<strong>❌ Submission failed</strong>';
                     }
                 } catch (error) {
                     console.error('Error checking status:', error);
