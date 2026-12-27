@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, HTTPException, Depends, Query, status
 from sqlalchemy.orm import Session
+import traceback
 
 from app.api.dependencies import get_db
 from app.services import SubmissionService, ProblemService
@@ -40,13 +41,11 @@ def create_submission(request: SubmissionRequest, db: Session = Depends(get_db))
         
         # 4. Create submission with QUEUED status
         submission = SubmissionService.create_submission(db, request)
-        
         logger.info("submission_created", submission_id=submission.id, problem_id=request.problem_id)
         
         # 5. Enqueue job to Redis
         producer = JobProducer()
         producer.enqueue_job(submission.id)
-        
         logger.info("job_enqueued", submission_id=submission.id)
         
         # 6. Return 202 with submission ID
@@ -58,8 +57,11 @@ def create_submission(request: SubmissionRequest, db: Session = Depends(get_db))
     except HTTPException:
         raise
     except Exception as e:
-        logger.error("submission_creation_failed", error=str(e))
-        raise HTTPException(status_code=500, detail="Failed to create submission")
+        error_msg = str(e)
+        tb = traceback.format_exc()
+        logger.error("submission_creation_failed", error=error_msg, traceback=tb)
+        # Return error details for debugging
+        raise HTTPException(status_code=500, detail=f"Failed to create submission: {error_msg}")
 
 
 @router.get("/submissions/{submission_id}", response_model=SubmissionDetail)
