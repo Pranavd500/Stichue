@@ -1,0 +1,10 @@
+app = "stichue"
+primary_region = "iad"
+
+[processes]
+worker = "python -m app.queue"
+
+[[vm]]
+cpu_kind = "shared"
+cpus = 1
+memory = "1gb"
