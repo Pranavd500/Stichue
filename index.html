@@ -246,7 +246,7 @@
         }
         
         .hljs { background: transparent; color: #c9d1d9; }
-        .hljs-string { color: #a5d6ff; }
+        .hljs-string { color: #79c0ff; }
         .hljs-number { color: #79c0ff; }
         .hljs-literal { color: #79c0ff; }
         .hljs-attr { color: #79c0ff; }
@@ -258,6 +258,18 @@
         .hljs-keyword { color: #ff7b72; }
         .hljs-variable { color: #c9d1d9; }
         .hljs-comment { color: #8b949e; }
+        .hljs-function { color: #d2a8ff; }
+        .hljs-class { color: #d2a8ff; }
+        .hljs-attr { color: #79c0ff; }
+        .hljs-selector-attr { color: #79c0ff; }
+        .hljs-selector-class { color: #d2a8ff; }
+        .hljs-selector-id { color: #d2a8ff; }
+        .hljs-regexp { color: #a371f7; }
+        .hljs-symbol { color: #79c0ff; }
+        .hljs-bullet { color: #79c0ff; }
+        .hljs-link { color: #79c0ff; }
+        .hljs-meta { color: #8b949e; }
+        .hljs-quote { color: #8b949e; }
         
         .result {
             padding: 15px;
@@ -508,6 +520,11 @@
     </div>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
     <script>
         const API_URL = window.location.origin;
         let selectedProblemId = null;
@@ -521,10 +538,17 @@
         // Update highlighting
         function updateHighlight() {
             highlightCode.textContent = textarea.value;
-            highlightCode.className = 'language-' + languageSelect.value;
+            const lang = languageSelect.value;
+            highlightCode.className = 'language-' + lang;
             highlightCode.parentElement.scrollTop = textarea.scrollTop;
             highlightCode.parentElement.scrollLeft = textarea.scrollLeft;
-            hljs.highlightElement(highlightCode);
+            
+            // Use specific language highlight
+            try {
+                hljs.highlightElement(highlightCode);
+            } catch (e) {
+                console.error('Highlight error:', e);
+            }
         }
         
         // Handle Tab key
