@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stichue - Online Judge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
     <style>
         * {
             margin: 0;
@@ -186,31 +187,77 @@
             color: #f85149;
         }
         
-        /* Simple Code Editor */
-        textarea#code {
-            width: 100%;
-            height: 250px;
-            background: #0d1117;
-            color: #c9d1d9;
-            border: 1px solid #30363d;
-            padding: 12px;
+        /* Code Editor with Colors */
+        .code-editor {
+            position: relative;
+            border: 1px solid #58a6ff;
             border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            background: #0d1117;
+            height: 250px;
+        }
+        
+        textarea#code {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            color: transparent;
+            caret-color: #58a6ff;
+            border: none;
+            outline: none;
+            padding: 12px;
             font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
             font-size: 12px;
             line-height: 1.5;
-            margin-bottom: 12px;
-            resize: vertical;
+            resize: none;
+            overflow: auto;
             tab-size: 4;
-            outline: none;
+            z-index: 2;
         }
         
-        textarea#code:focus {
-            border-color: #58a6ff;
+        pre#highlight {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 12px;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow: auto;
+            pointer-events: none;
+            white-space: pre;
+            word-wrap: break-word;
+            tab-size: 4;
+            z-index: 1;
+            background: #0d1117;
         }
         
-        textarea#code::placeholder {
-            color: #8b949e;
+        pre#highlight code {
+            background: transparent;
+            padding: 0;
+            color: #c9d1d9;
         }
+        
+        .hljs { background: transparent; color: #c9d1d9; }
+        .hljs-string { color: #a5d6ff; }
+        .hljs-number { color: #79c0ff; }
+        .hljs-literal { color: #79c0ff; }
+        .hljs-attr { color: #79c0ff; }
+        .hljs-name { color: #ff7b72; }
+        .hljs-type { color: #ff7b72; }
+        .hljs-title { color: #d2a8ff; }
+        .hljs-params { color: #c9d1d9; }
+        .hljs-built_in { color: #ff7b72; }
+        .hljs-keyword { color: #ff7b72; }
+        .hljs-variable { color: #c9d1d9; }
+        .hljs-comment { color: #8b949e; }
         
         .result {
             padding: 15px;
@@ -439,8 +486,11 @@
                             <option value="c">C</option>
                         </select>
                         
-                        <label>Code (TAB for indent)</label>
-                        <textarea id="code" placeholder="Write your code here...&#10;Use TAB key for indentation" spellcheck="false"></textarea>
+                        <label>Code (TAB for indent, with Syntax Highlighting)</label>
+                        <div class="code-editor">
+                            <pre id="highlight"><code id="highlightCode" class="language-python"></code></pre>
+                            <textarea id="code" placeholder="Write your code here..." spellcheck="false"></textarea>
+                        </div>
                         
                         <button onclick="submitSolution()">Submit</button>
                     </div>
@@ -457,14 +507,27 @@
         </div>
     </div>
     
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>
         const API_URL = window.location.origin;
         let selectedProblemId = null;
         let submissionCheckInterval = null;
         
         const textarea = document.getElementById('code');
+        const highlightCode = document.getElementById('highlightCode');
+        const highlight = document.getElementById('highlight');
+        const languageSelect = document.getElementById('language');
         
-        // Handle Tab key for indentation
+        // Update highlighting
+        function updateHighlight() {
+            highlightCode.textContent = textarea.value;
+            highlightCode.className = 'language-' + languageSelect.value;
+            highlightCode.parentElement.scrollTop = textarea.scrollTop;
+            highlightCode.parentElement.scrollLeft = textarea.scrollLeft;
+            hljs.highlightElement(highlightCode);
+        }
+        
+        // Handle Tab key
         textarea.addEventListener('keydown', function(e) {
             if (e.key === 'Tab') {
                 e.preventDefault();
@@ -473,7 +536,18 @@
                 
                 this.value = this.value.substring(0, start) + '\t' + this.value.substring(end);
                 this.selectionStart = this.selectionEnd = start + 1;
+                updateHighlight();
             }
+        });
+        
+        // Update on input
+        textarea.addEventListener('input', updateHighlight);
+        languageSelect.addEventListener('change', updateHighlight);
+        
+        // Sync scroll
+        textarea.addEventListener('scroll', function() {
+            highlight.scrollTop = this.scrollTop;
+            highlight.scrollLeft = this.scrollLeft;
         });
         
         async function loadProblems() {
@@ -545,6 +619,7 @@
                 }
                 
                 document.getElementById('code').value = '';
+                updateHighlight();
                 document.getElementById('result').classList.remove('show');
             } catch (error) {
                 console.error('Error loading problem:', error);
