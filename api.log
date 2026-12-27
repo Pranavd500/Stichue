@@ -1,101 +1,99 @@
-INFO:     Started server process [50345]
+INFO:     Started server process [47365]
 INFO:     Waiting for application startup.
-2026-12-08 14:16:40 [info     ] app_startup                    version=0.1.0
-{"event": "database_tables_created", "logger": "app.main", "level": "info", "timestamp": "2026-12-08T08:46:40.326967Z"}
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-INFO:     127.0.0.1:65308 - "GET /problems/5 HTTP/1.1" 200 OK
-{"url": "redis://localhost:6379", "event": "redis_connected", "logger": "app.queue.redis_client", "level": "info", "timestamp": "2026-12-08T08:46:42.659099Z"}
-{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:46:42.820314Z"}
-{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-08T08:46:42.820597Z"}
-INFO:     127.0.0.1:65311 - "GET /health HTTP/1.1" 200 OK
-{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:46:48.718194Z"}
-{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-08T08:46:48.718776Z"}
-INFO:     127.0.0.1:65316 - "GET /health HTTP/1.1" 200 OK
-{"problem_id": 11, "slug": "add-numbers-1796719608", "event": "problem_created", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:46:48.744548Z"}
-INFO:     127.0.0.1:65317 - "POST /problems HTTP/1.1" 201 Created
-{"test_case_id": 10, "problem_id": 11, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:46:48.762811Z"}
-{"test_case_id": 11, "problem_id": 11, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:46:48.765886Z"}
-INFO:     127.0.0.1:65318 - "POST /problems/11/test-cases HTTP/1.1" 201 Created
-{"submission_id": 11, "problem_id": 11, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:46:48.780166Z"}
-{"submission_id": 11, "problem_id": 11, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:46:48.780268Z"}
-{"submission_id": 11, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:46:48.781077Z"}
-{"submission_id": 11, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:46:48.781132Z"}
-INFO:     127.0.0.1:65320 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:65324 - "GET /submissions/11 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65344 - "GET /problems/10 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65384 - "GET /problems HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65384 - "GET /problems/11 HTTP/1.1" 200 OK
-{"submission_id": 12, "problem_id": 11, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:47:33.215659Z"}
-{"submission_id": 12, "problem_id": 11, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:47:33.216279Z"}
-{"submission_id": 12, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:47:33.218116Z"}
-{"submission_id": 12, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:47:33.218231Z"}
-INFO:     127.0.0.1:65400 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:65400 - "GET /submissions/12 HTTP/1.1" 200 OK
-{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:48:04.990914Z"}
-{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-08T08:48:04.991550Z"}
-INFO:     127.0.0.1:65440 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:65513 - "GET /submissions/11 HTTP/1.1" 200 OK
-{"problem_id": 12, "slug": "add-test-1796719768", "event": "problem_created", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:49:29.024728Z"}
-INFO:     127.0.0.1:49175 - "POST /problems HTTP/1.1" 201 Created
-{"test_case_id": 12, "problem_id": 12, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:49:33.565180Z"}
-{"test_case_id": 13, "problem_id": 12, "event": "test_case_added", "logger": "app.services.problem_service", "level": "info", "timestamp": "2026-12-08T08:49:33.570095Z"}
-INFO:     127.0.0.1:49182 - "POST /problems/12/test-cases HTTP/1.1" 201 Created
-{"submission_id": 13, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:49:38.910098Z"}
-{"submission_id": 13, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:49:38.910521Z"}
-{"submission_id": 13, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:49:38.911606Z"}
-{"submission_id": 13, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:49:38.911678Z"}
-INFO:     127.0.0.1:49186 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:49187 - "GET /submissions/13 HTTP/1.1" 200 OK
-{"submission_id": 14, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:50:33.108876Z"}
-{"submission_id": 14, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:33.109326Z"}
-{"submission_id": 14, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:50:33.110831Z"}
-{"submission_id": 14, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:33.110902Z"}
-INFO:     127.0.0.1:49287 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:49294 - "GET /submissions/14 HTTP/1.1" 200 OK
-{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:50:37.814785Z"}
-{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-08T08:50:37.815273Z"}
-INFO:     127.0.0.1:49295 - "GET /health HTTP/1.1" 200 OK
-{"submission_id": 15, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:50:43.803889Z"}
-{"submission_id": 15, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:43.804313Z"}
-{"submission_id": 15, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:50:43.806553Z"}
-{"submission_id": 15, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:43.806640Z"}
-INFO:     127.0.0.1:49310 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:49330 - "GET /submissions/15 HTTP/1.1" 200 OK
-{"submission_id": 16, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:50:57.008737Z"}
-{"submission_id": 16, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:57.008889Z"}
-{"submission_id": 16, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:50:57.009934Z"}
-{"submission_id": 16, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:50:57.010003Z"}
-INFO:     127.0.0.1:49339 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:49344 - "GET /submissions/16 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49413 - "GET /problems HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49413 - "GET /problems/12 HTTP/1.1" 200 OK
-{"submission_id": 17, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:51:21.381114Z"}
-{"submission_id": 17, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:51:21.381424Z"}
-{"submission_id": 17, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:51:21.383272Z"}
-{"submission_id": 17, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:51:21.383392Z"}
-INFO:     127.0.0.1:49413 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:49413 - "GET /submissions/17 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49413 - "GET /problems/11 HTTP/1.1" 200 OK
-{"submission_id": 18, "problem_id": 11, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:51:29.553526Z"}
-{"submission_id": 18, "problem_id": 11, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:51:29.553831Z"}
-{"submission_id": 18, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:51:29.555573Z"}
-{"submission_id": 18, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:51:29.555754Z"}
-INFO:     127.0.0.1:49413 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:49413 - "GET /submissions/18 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49481 - "GET /problems?difficulty=medium HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49481 - "GET /problems?difficulty=hard HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49481 - "GET /problems?difficulty=hard HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49481 - "GET /problems?difficulty=easy HTTP/1.1" 200 OK
-{"event": "docker_cli_available", "logger": "app.runner.docker_runner", "level": "info", "timestamp": "2026-12-08T08:55:37.686068Z"}
-{"event": "health_check_passed", "logger": "app.api.health", "level": "info", "timestamp": "2026-12-08T08:55:37.688366Z"}
-INFO:     127.0.0.1:49582 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49606 - "GET /problems HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49615 - "GET /problems/12 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49638 - "OPTIONS /submissions HTTP/1.1" 200 OK
-{"submission_id": 19, "problem_id": 12, "language": "python", "event": "submission_created", "logger": "app.services.submission_service", "level": "info", "timestamp": "2026-12-08T08:56:29.814603Z"}
-{"submission_id": 19, "problem_id": 12, "event": "submission_created", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:56:29.814866Z"}
-{"submission_id": 19, "event": "job_enqueued", "logger": "app.queue.producer", "level": "info", "timestamp": "2026-12-08T08:56:29.816507Z"}
-{"submission_id": 19, "event": "job_enqueued", "logger": "app.api.submissions", "level": "info", "timestamp": "2026-12-08T08:56:29.816598Z"}
-INFO:     127.0.0.1:49638 - "POST /submissions HTTP/1.1" 202 Accepted
-INFO:     127.0.0.1:49638 - "GET /submissions/19 HTTP/1.1" 200 OK
+2026-12-27 21:19:21 [info     ] app_startup                    version=0.1.0
+ERROR:    Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 145, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3292, in raw_connection
+    return self.pool.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 452, in connect
+    return _ConnectionFairy._checkout(self)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 1269, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 716, in checkout
+    rec = pool._do_get()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/impl.py", line 169, in _do_get
+    with util.safe_reraise():
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/impl.py", line 167, in _do_get
+    return self._create_connection()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 393, in _create_connection
+    return _ConnectionRecord(self)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 678, in __init__
+    self.__connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 902, in __connect
+    with util.safe_reraise():
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 898, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/create.py", line 637, in connect
+    return dialect.connect(*cargs, **cparams)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 616, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: could not translate host name "dpg-dcntccflk1mc73d68700-a" to address: nodename nor servname provided, or not known
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/starlette/routing.py", line 677, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/Users/pranav/Documents/stichue/app/main.py", line 25, in lifespan
+    Base.metadata.create_all(bind=engine)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/sql/schema.py", line 5828, in create_all
+    bind._run_ddl_visitor(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3242, in _run_ddl_visitor
+    with self.begin() as conn:
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3232, in begin
+    with self.connect() as conn:
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3268, in connect
+    return self._connection_cls(self)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 147, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2430, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 145, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3292, in raw_connection
+    return self.pool.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 452, in connect
+    return _ConnectionFairy._checkout(self)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 1269, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 716, in checkout
+    rec = pool._do_get()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/impl.py", line 169, in _do_get
+    with util.safe_reraise():
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/impl.py", line 167, in _do_get
+    return self._create_connection()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 393, in _create_connection
+    return _ConnectionRecord(self)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 678, in __init__
+    self.__connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 902, in __connect
+    with util.safe_reraise():
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 898, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/create.py", line 637, in connect
+    return dialect.connect(*cargs, **cparams)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 616, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not translate host name "dpg-dcntccflk1mc73d68700-a" to address: nodename nor servname provided, or not known
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+ERROR:    Application startup failed. Exiting.

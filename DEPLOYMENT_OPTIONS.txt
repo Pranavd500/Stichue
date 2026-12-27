@@ -1,0 +1,193 @@
+DEPLOYER STICHUE SUR LE CLOUD
+
+================================================================================
+OPTION 1: RAILWAY.APP (RECOMMANDÉ - LE PLUS FACILE)
+================================================================================
+
+Qu'est-ce que c'est?
+- Plateforme cloud pour déployer des applications
+- Base de données PostgreSQL incluse
+- Cache Redis inclus
+- SSL/HTTPS automatique
+- Très facile d'utilisation
+
+Coût: $5-20/mois
+
+Étapes:
+1. railway.app
+2. Se connecter avec GitHub
+3. Créer nouveau projet
+4. Sélectionner votre repo GitHub
+5. Railway ajoute PostgreSQL automatiquement
+6. Railway ajoute Redis automatiquement
+7. Cliquer "Deploy"
+8. Attendre le déploiement (vert)
+9. C'est en ligne! URL = https://stichue-xxx.railway.app
+
+Temps: 10 minutes
+Complexité: Très facile
+
+================================================================================
+OPTION 2: DIGITALOCEAN (PLUS DE CONTRÔLE, MOINS CHER)
+================================================================================
+
+Qu'est-ce que c'est?
+- Serveur cloud (Droplet)
+- Vous installez Docker
+- Vous contrôlez tout
+- Plus de flexibilité
+
+Coût: $12/mois (minimum)
+
+Étapes:
+1. digitalocean.com
+2. Créer Droplet (Ubuntu 22.04)
+3. SSH dans le serveur
+4. Installer Docker
+5. Installer docker-compose
+6. Cloner votre projet Git
+7. Configurer docker-compose
+8. Démarrer: docker-compose up -d
+9. Installer Nginx (reverse proxy)
+10. Configurer domaine
+11. Ajouter SSL avec Certbot
+
+Temps: 30 minutes
+Complexité: Moyen
+
+================================================================================
+OPTION 3: HEROKU (FACILE MAIS CHER)
+================================================================================
+
+Coût: $31+/mois
+
+Étapes:
+1. heroku.com
+2. Créer compte
+3. Installer Heroku CLI
+4. Créer Procfile
+5. Faire: git push heroku main
+
+Temps: 15 minutes
+Complexité: Facile
+
+================================================================================
+OPTION 4: AWS (PUISSANT MAIS COMPLEXE)
+================================================================================
+
+Coût: $6-15/mois
+
+Étapes:
+1. aws.amazon.com
+2. Créer compte
+3. Utiliser Elastic Beanstalk
+4. Configurer
+5. Déployer
+
+Temps: 45 minutes
+Complexité: Difficile
+
+================================================================================
+COMPARAISON
+================================================================================
+
+                Railway    DigitalOcean   Heroku    AWS
+Facilité        ★★★★★     ★★★☆☆         ★★★★☆    ★★☆☆☆
+Coût            $5-20      $12            $31+      $6-15
+Temps           10 min     30 min         15 min    45 min
+Support         Bon        Bon            Bon       Excellent
+Configuration   Zéro       Moyenne        Facile    Complexe
+
+================================================================================
+MA RECOMMANDATION: RAILWAY.APP
+================================================================================
+
+Pourquoi?
+✓ Le plus facile
+✓ Pas besoin de configurer Docker
+✓ PostgreSQL + Redis inclus
+✓ SSL/HTTPS automatique
+✓ Logs en temps réel
+✓ Prix raisonnable
+✓ Redéploiement automatique avec git push
+✓ Support 24/7
+
+================================================================================
+COMMENT UTILISER RAILWAY?
+================================================================================
+
+Fichiers à lire:
+1. RAILWAY_QUICK_START.md (étape par étape)
+2. DEPLOYER_CLOUD.md (détails et options)
+3. CLOUD_DEPLOYMENT.txt (ce fichier)
+
+Résumé rapide:
+1. Créer repo GitHub
+2. Pousser code: git push
+3. railway.app → Sign Up → GitHub
+4. New Project → Deploy from GitHub
+5. Sélectionner votre repo
+6. Add PostgreSQL
+7. Add Redis
+8. Attendre (vert)
+9. Copier URL
+10. Done!
+
+================================================================================
+DOMAINE PERSONNALISÉ
+================================================================================
+
+1. Acheter domaine:
+   - namecheap.com
+   - godaddy.com
+   - gandi.net
+
+2. Coût: $5-15/an
+
+3. Configurer:
+   - Railway: Settings → Add custom domain
+   - Mettre à jour DNS
+   - Attendre 24h
+
+================================================================================
+COÛTS TOTAUX PAR MOIS
+================================================================================
+
+Railway.app:
+- Compute: $5-20
+- PostgreSQL: Inclus
+- Redis: Inclus
+- Domaine: $0.50 (annuel)
+Total: $5-20/mois
+
+DigitalOcean:
+- Droplet: $12
+- Domaine: $0.50 (annuel)
+Total: $12/mois
+
+================================================================================
+PROCHAINES ÉTAPES
+================================================================================
+
+1. Lire: RAILWAY_QUICK_START.md
+2. Créer compte GitHub
+3. Pousser votre code
+4. Créer compte Railway.app
+5. Déployer en 10 minutes
+6. Partager votre URL!
+
+================================================================================
+BESOIN D'AIDE?
+================================================================================
+
+Lire les documentations:
+- RAILWAY_QUICK_START.md (français, détaillé)
+- DEPLOYER_CLOUD.md (français, complet)
+- CLOUD_DEPLOYMENT.txt (English, overview)
+
+Ou consulter:
+- docs.railway.app
+- digitalocean.com/docs
+- devcenter.heroku.com
+
+================================================================================
