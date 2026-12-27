@@ -537,17 +537,20 @@
         
         // Update highlighting
         function updateHighlight() {
-            highlightCode.textContent = textarea.value;
+            const code = textarea.value;
+            highlightCode.textContent = code;
             const lang = languageSelect.value;
             highlightCode.className = 'language-' + lang;
             highlightCode.parentElement.scrollTop = textarea.scrollTop;
             highlightCode.parentElement.scrollLeft = textarea.scrollLeft;
             
-            // Use specific language highlight
-            try {
-                hljs.highlightElement(highlightCode);
-            } catch (e) {
-                console.error('Highlight error:', e);
+            // Force re-highlight with hljs
+            if (window.hljs && code) {
+                try {
+                    highlightCode.innerHTML = hljs.highlight(code, { language: lang, ignoreIllegals: true }).value;
+                } catch (e) {
+                    console.error('Highlight error:', e);
+                }
             }
         }
         
