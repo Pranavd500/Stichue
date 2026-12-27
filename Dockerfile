@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y \
     g++ \
     gdb \
     make \
-    openjdk-17-jdk-headless \
+    default-jdk-headless \
     nodejs \
     npm \
     git \
