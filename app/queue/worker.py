@@ -34,6 +34,7 @@ class JobWorker:
         
         self._should_exit = False
         self._worker_id = f"worker-{int(time.time() * 1000)}"
+        self._last_db_poll = 0
 
         signal.signal(signal.SIGTERM, self._handle_shutdown)
         signal.signal(signal.SIGINT, self._handle_shutdown)
@@ -66,23 +67,45 @@ class JobWorker:
         logger.info("worker_stopped", worker_id=self._worker_id)
 
     def _process_one_job(self):
-        """Pop and process one job from queue."""
+        """Pop and process one job from queue, with database fallback."""
         try:
+            # Try Redis first
             result = self.redis.brpop(self.QUEUE_KEY, timeout=self.TIMEOUT_SECONDS)
             
-            if result is None:
-                return
-            
-            _, submission_id_bytes = result
-            submission_id = int(submission_id_bytes.decode())
-            
-            logger.info("job_received", submission_id=submission_id, worker_id=self._worker_id)
-            
-            db = self._get_db()
-            self._execute_submission(db, submission_id)
-            
+            if result is not None:
+                _, submission_id_bytes = result
+                submission_id = int(submission_id_bytes.decode())
+                logger.info("job_received_from_redis", submission_id=submission_id, worker_id=self._worker_id)
+                db = self._get_db()
+                self._execute_submission(db, submission_id)
+            else:
+                # Redis timeout - poll database for QUEUED submissions
+                now = time.time()
+                if now - self._last_db_poll > 2:  # Poll DB every 2 seconds
+                    self._last_db_poll = now
+                    db = self._get_db()
+                    submission_id = self._get_queued_submission_from_db(db)
+                    if submission_id:
+                        logger.info("job_received_from_db", submission_id=submission_id, worker_id=self._worker_id)
+                        self._execute_submission(db, submission_id)
+                        
         except Exception as e:
             logger.error("job_processing_error", error=str(e), worker_id=self._worker_id)
+
+    def _get_queued_submission_from_db(self, db):
+        """Get oldest QUEUED submission from database."""
+        try:
+            from app.models import Submission
+            from app.schemas import SubmissionStatus
+            
+            submission = db.query(Submission).filter(
+                Submission.status == SubmissionStatus.QUEUED.value
+            ).order_by(Submission.created_at).first()
+            
+            return submission.id if submission else None
+        except Exception as e:
+            logger.warning("db_poll_error", error=str(e))
+            return None
 
     def _execute_submission(self, db, submission_id):
         """Execute all test cases for a submission."""
